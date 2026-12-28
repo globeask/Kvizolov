@@ -209,7 +209,7 @@
         </div>
 
         <div class="card daily-countdown">
-          <div><span class="eyebrow">SLJEDEĆI DNEVNI ULOV</span><h3>Nova runda stiže u ponoć</h3><p class="muted">Isti dnevni set pitanja za sve igrače. Rezultati se skupljaju u mjesečnom natjecanju.</p></div>
+          <div><span class="eyebrow">SLJEDEĆI DNEVNI ULOV</span><h3>Nova runda stiže u ponoć</h3><p class="muted">Isti dnevni set pitanja za sve igrače. Rezultati se skupljaju u 14-dnevnom natjecanju.</p></div>
           <div class="countdown-clock" aria-live="polite"><strong id="midnight-countdown">--:--:--</strong><span>DO NOVE RUNDE</span></div>
         </div>
 
@@ -220,9 +220,9 @@
             <div class="streak-days" id="streak-days" aria-label="Dani u tjednu"><span class="streak-day">PO</span> · <span class="streak-day">UT</span> · <span class="streak-day">SR</span> · <span class="streak-day">ČE</span> · <span class="streak-day">PE</span> · <span class="streak-day">SU</span> · <span class="streak-day">NE</span></div>
           </article>
           <article class="card daily-panel">
-            <span class="eyebrow">MJESEČNI LOV NA BODOVE</span><h3><span id="monthly-points">0</span> bodova</h3>
+            <span class="eyebrow">14-DNEVNI LOV NA BODOVE</span><h3><span id="monthly-points">0</span> bodova</h3>
             <div class="monthly-meter"><span id="monthly-meter-fill"></span></div>
-            <p class="muted" id="monthly-copy">Svaki dnevni rezultat ulazi u mjesečni zbroj.</p>
+            <p class="muted" id="monthly-copy">Svaki dnevni rezultat ulazi u zbroj aktualnog 14-dnevnog natjecanja.</p>
             <div style="margin-top:14px"><span class="daily-status pending" id="daily-status">● DANAŠNJI ULOV ČEKA</span></div>
           </article>
         </div>
@@ -230,18 +230,18 @@
         <div class="section-head"><div><span class="eyebrow">VIŠE OD KVIZA</span><h2>Igraj na svoj način</h2></div><p>Znanje je zabavnije u društvu.</p></div>
         <div class="feature-grid">
           <article class="card feature"><div class="feature-icon">⚡</div><h3>Dnevni izazov</h3><p>Jedan službeni pokušaj dnevno. Isti dnevni izazov igraju svi; nova runda otključava se u ponoć.</p></article>
-          <article class="card feature"><div class="feature-icon">🏆</div><h3>Mjesečni TOP</h3><p>Svaki dnevni rezultat ulazi u mjesečni poredak i približava te nagradi.</p></article>
+          <article class="card feature"><div class="feature-icon">🏆</div><h3>14-DNEVNI TOP</h3><p>Svaki dnevni rezultat ulazi u 14-dnevni poredak i približava te nagradi.</p></article>
           <article class="card feature"><div class="feature-icon">⚔️</div><h3>Izazovi ekipu</h3><p>Pošalji poziv prijateljima i usporedite svoje rezultate.</p></article>
         </div>
 
-        <div class="section-head"><div><span class="eyebrow">MJESEČNI POREDAK</span><h2>Najbolji ovaj mjesec</h2></div><button class="btn btn-secondary btn-small" onclick="showView('ranking')">Cijela ljestvica →</button></div>
+        <div class="section-head"><div><span class="eyebrow">14-DNEVNI POREDAK</span><h2>Najbolji u ovom natjecanju</h2></div><button class="btn btn-secondary btn-small" onclick="showView('ranking')">Cijela ljestvica →</button></div>
         <div class="card leader-preview" id="home-leaders"></div>
-        <div class="section-head"><div><span class="eyebrow">NAGRADNA IGRA</span><h2>Mjesečne nagrade</h2></div><span class="pill">🎁 POKLON BONOVI</span></div>
+        <div class="section-head"><div><span class="eyebrow">NAGRADNA IGRA</span><h2>Nagrade svakih 14 dana</h2></div><span class="pill">🎁 POKLON BONOVI</span></div>
         <div class="card prize-card">
-          <div class="prize-top"><div><span class="prize-kicker">PLAN NAGRADA · JOŠ NIJE AKTIVNO</span><h3>Nagrade za TOP 3</h3><p class="muted">Plan je nagraditi najbolje igrače mjeseca poklon-bonovima. Nagrade još nisu aktivirane; uvjeti i partneri objavit će se prije natjecanja.</p></div><div class="prize-art" aria-hidden="true">🎁</div></div>
+          <div class="prize-top"><div><span class="prize-kicker">PLAN NAGRADA · JOŠ NIJE AKTIVNO</span><h3>Nagrade za TOP 3</h3><p class="muted">Plan je nagraditi najbolje igrače svakih 14 dana poklon-bonovima. Nagrade još nisu aktivirane; uvjeti i partneri objavit će se prije natjecanja.</p></div><div class="prize-art" aria-hidden="true">🎁</div></div>
           <div class="prize-details"><div><strong>🥇 1. mjesto</strong><span>Glavni poklon bon</span></div><div><strong>🥈 2. mjesto</strong><span>Dodatni poklon bon</span></div><div><strong>🥉 3. mjesto</strong><span>Poklon iznenađenja</span></div></div>
-          <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju tijekom kalendarskog mjeseca i spremaju na server.</span></div><div><b>03</b><span>Na kraju mjeseca poredak se zaključava; kod izjednačenja prednost ima veći broj točnih odgovora, zatim brže ukupno vrijeme.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
-          <div class="prize-foot"><span>🏆 Poredak se vodi tijekom cijelog mjeseca.</span><span class="pill">PLAN · NIJE AKTIVNO</span></div>
+          <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju tijekom 14-dnevnog razdoblja i spremaju na server.</span></div><div><b>03</b><span>Na kraju svakog 14-dnevnog razdoblja poredak se zaključava; kod izjednačenja prednost ima veći broj točnih odgovora, zatim brže ukupno vrijeme.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
+          <div class="prize-foot"><span>🏆 Poredak se vodi tijekom 14 dana.</span><span class="pill">PLAN · NIJE AKTIVNO</span></div>
         </div>
       </section>
 
@@ -276,18 +276,18 @@
           <div class="big-score" id="final-score">0</div><div class="muted">BODOVA OD 1000</div>
           <div class="result-stats"><div class="stat"><strong id="correct-count">0/10</strong><span>TOČNIH ODGOVORA</span></div><div class="stat"><strong id="accuracy">0%</strong><span>USPJEŠNOST</span></div></div>
           <p class="muted" id="result-message">Svaka igra je nova prilika za bolji rezultat.</p>
-          <div class="pill" style="justify-content:center;margin:0 auto 10px">📅 MJESEČNI ZBROJ: <b id="result-month-total">0</b> BODOVA</div>
+          <div class="pill" style="justify-content:center;margin:0 auto 10px">📅 ZBROJ NATJECANJA: <b id="result-month-total">0</b> BODOVA</div>
           <div class="hero-actions" style="justify-content:center"><button class="btn btn-primary" onclick="showView('friends')">⚔️ IZAZOVI PRIJATELJE</button><button class="btn btn-secondary" onclick="showView('ranking')">🏆 LJESTVICA</button><button class="btn btn-secondary" onclick="showView('home')">POČETNA</button></div>
         </div>
       </section>
 
       <section id="ranking" class="view">
-        <span class="eyebrow">NATJECANJE</span><h2>Mjesec je tvoj teren</h2><p class="muted">Svaki službeni dnevni rezultat zbraja se u mjesečni poredak. Ljestvica prikazuje službene rezultate prijavljenih igrača.</p>
-        <div class="tabs"><button class="tab active" onclick="setRankingTab('month',this)">OVAJ MJESEC</button></div>
+        <span class="eyebrow">NATJECANJE</span><h2>14 dana je tvoj teren</h2><p class="muted">Svaki službeni dnevni rezultat zbraja se u 14-dnevni poredak. Ljestvica prikazuje službene rezultate prijavljenih igrača.</p>
+        <div class="tabs"><button class="tab active" onclick="setRankingTab('month',this)">OVIH 14 DANA</button></div>
         <div class="card ranking-list" id="ranking-list"></div>
         <div class="card monthly-prize-panel">
-          <span class="prize-kicker">NAGRADA ZA OVAJ MJESEC</span><h3>🎁 Planirane nagrade za TOP 3</h3>
-          <p class="muted">Konačni poredak zaključava se zadnjeg dana mjeseca.</p>
+          <span class="prize-kicker">NAGRADA ZA OVIH 14 DANA</span><h3>🎁 Planirane nagrade za TOP 3</h3>
+          <p class="muted">Konačni poredak zaključava se nakon 14 dana.</p>
           <div class="prize-details"><div><strong>🥇 Prvak</strong><span>Glavni bon</span></div><div><strong>🥈 Drugo mjesto</strong><span>Bon iznenađenja</span></div><div><strong>🥉 Treće mjesto</strong><span>Mala nagrada</span></div></div>
           <p class="notice">Nagrade još nisu aktivne. Sponzori, vrijednosti bonova i službena pravila bit će objavljeni prije početka natjecanja.</p>
         </div>
@@ -310,7 +310,7 @@
     <div class="card" style="width:min(460px,100%);padding:26px;background:#102338;border-color:#28617a;box-shadow:0 25px 90px #000b">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">KVIZOLOV RAČUN</span><button class="btn btn-secondary btn-small" onclick="closeAuth()" aria-label="Zatvori">✕</button></div>
       <h2 id="auth-title" style="margin-top:14px">Prijavi se i ulovi bodove</h2>
-      <p class="muted" id="auth-copy">Za službeni dnevni pokušaj i mjesečnu ljestvicu potreban je korisnički račun.</p>
+      <p class="muted" id="auth-copy">Za službeni dnevni pokušaj i 14-dnevnu ljestvicu potreban je korisnički račun.</p>
       <form id="auth-form" onsubmit="handleAuth(event)" style="display:grid;gap:11px">
         <label id="username-wrap" style="display:none;color:#b9cbd9;font-size:.82rem">Korisničko ime<input id="auth-username" autocomplete="nickname" minlength="3" maxlength="20" placeholder="npr. KvizMajstor" style="display:block;width:100%;margin-top:6px"></label>
         <label id="email-wrap" style="color:#b9cbd9;font-size:.82rem">E-mail<input id="auth-email" type="email" autocomplete="email" required placeholder="ime@email.com" style="display:block;width:100%;margin-top:6px"></label>
@@ -348,7 +348,13 @@
       const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
       const v={};p.forEach(x=>{if(x.type!=="literal")v[x.type]=x.value});return `${v.year}-${v.month}-${v.day}`;
     }
-    function monthDate(){return croatiaDate().slice(0,7)}
+    function fortnightStartDate(){
+      const [y,m,d]=croatiaDate().split("-").map(Number);
+      const today=Date.UTC(y,m-1,d),anchor=Date.UTC(2027,0,1);
+      const period=Math.floor(Math.floor((today-anchor)/86400000)/14);
+      return new Date(anchor+period*14*86400000).toISOString().slice(0,10);
+    }
+    function addDaysIso(date,days){const d=new Date(date+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
     function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),3000)}
     function showView(name){
       document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
@@ -364,7 +370,7 @@
     function setAuthMode(mode){
       authMode=mode;const reg=mode==="register";
       $("auth-title").textContent=reg?"Otvori svoj Kvizolov račun":"Prijavi se i ulovi bodove";
-      $("auth-copy").textContent=reg?"Registracija je besplatna. Jedan službeni pokušaj dnevno po računu.":"Za službeni dnevni pokušaj i mjesečnu ljestvicu potreban je korisnički račun.";
+      $("auth-copy").textContent=reg?"Registracija je besplatna. Jedan službeni pokušaj dnevno po računu.":"Za službeni dnevni pokušaj i 14-dnevnu ljestvicu potreban je korisnički račun.";
       $("username-wrap").style.display=reg?"block":"none";$("email-wrap").style.display="block";$("auth-email").required=true;$("auth-password").style.display="block";$("auth-password").required=true;
       $("auth-submit").textContent=reg?"REGISTRIRAJ SE":"PRIJAVI SE";
       $("auth-switch").style.display="block";$("auth-switch").textContent=reg?"Već imaš račun? Prijavi se":"Nemaš račun? Registriraj se";
@@ -435,13 +441,13 @@
       try{
         await refreshRanking();
         const {data,error}=await db.from("attempts").select("game_date,score,status").eq("user_id",currentUser.id).eq("status","completed").order("game_date",{ascending:false}).limit(370);
-        if(error)throw error;const rows=data||[];const monthTotal=rows.filter(r=>String(r.game_date).startsWith(monthDate())).reduce((n,r)=>n+Number(r.score||0),0);$("monthly-points").textContent=monthTotal.toLocaleString("hr-HR");$("monthly-meter-fill").style.width=`${Math.min(100,monthTotal/10000*100)}%`;
+        if(error)throw error;const rows=data||[];const periodStart=fortnightStartDate(),periodEnd=addDaysIso(periodStart,14);const monthTotal=rows.filter(r=>r.game_date>=periodStart&&r.game_date<periodEnd).reduce((n,r)=>n+Number(r.score||0),0);$("monthly-points").textContent=monthTotal.toLocaleString("hr-HR");$("monthly-meter-fill").style.width=`${Math.min(100,monthTotal/10000*100)}%`;
         const today=rows.find(r=>r.game_date===croatiaDate());const status=$("daily-status");status.textContent=today?`✓ DANAŠNJI ULOV: ${today.score} BODOVA`:"● DANAŠNJI ULOV ČEKA";status.classList.toggle("pending",!today);
         const daySet=new Set(rows.map(r=>r.game_date));let streak=0;let d=new Date();if(!daySet.has(croatiaDate()))d.setDate(d.getDate()-1);
         for(let i=0;i<370;i++){const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(!daySet.has(k))break;streak++;d.setDate(d.getDate()-1);}
         $("streak-count").textContent=streak;$("streak-title").textContent=streak?`${streak} ${streak===1?"dan u nizu":"dana u nizu"}`:"Započni svoj niz!";
         $("streak-copy").textContent=today?"Današnji ulov je spremljen. Vrati se sutra i nastavi niz!":"Odigraj današnji izazov i vrati se sutra po novi ulov.";
-        $("monthly-copy").textContent="Službeni rezultati ovog mjeseca zbrajaju se automatski.";
+        $("monthly-copy").textContent="Službeni rezultati aktualnog 14-dnevnog natjecanja zbrajaju se automatski.";
         const labels=["PO","UT","SR","ČE","PE","SU","NE"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join(" · ");
       }catch(e){console.error(e);toast("Nije moguće učitati ljestvicu ili profil.");}
     }
@@ -461,7 +467,7 @@
         if(existing?.status==="completed"){
           $("final-score").textContent=Number(existing.score).toLocaleString("hr-HR");$("correct-count").textContent=`${existing.correct_answers}/10`;$("accuracy").textContent=`${existing.correct_answers*10}%`;
           $("result-message").textContent="Današnji službeni pokušaj je već iskorišten. Nova runda otključava se u ponoć.";
-          const {data:lb}=await db.rpc("get_monthly_leaderboard");const mine=(lb||[]).find(x=>x.username===currentProfile?.username);$("result-month-total").textContent=mine?Number(mine.total_score).toLocaleString("hr-HR"):"0";showView("result");return;
+          const {data:lb}=await db.rpc("get_fortnight_leaderboard");const mine=(lb||[]).find(x=>x.username===currentProfile?.username);$("result-month-total").textContent=mine?Number(mine.total_score).toLocaleString("hr-HR"):"0";showView("result");return;
         }
         if(existing?.status==="started"){
           const {data,error}=await db.rpc("resume_daily_quiz");if(error)throw error;loadQuestionPayload(data,true);return;
