@@ -28,7 +28,7 @@
     .header-right{display:flex;align-items:center;gap:10px}
     .online{display:flex;align-items:center;gap:7px;color:#b9c9d8;font-size:.78rem;background:#112437;padding:9px 12px;border:1px solid var(--line);border-radius:999px}
     .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-    .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#168bff);font-weight:900}
+    .avatar{width:38px;height:38px;min-width:38px;flex:0 0 38px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#168bff);font-weight:900}
     main{padding:34px 0 110px}
     .view{display:none;animation:fade .28s ease}.view.active{display:block}
     @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -527,10 +527,14 @@
       if(currentUser){btn.textContent=currentProfile?.username||"MOJ RAČUN";av.textContent=(currentProfile?.username||currentUser.email||"K").slice(0,1).toUpperCase();av.style.display="grid";$("admin-button").style.display=isAdmin?"inline-flex":"none";}
       else{btn.textContent="PRIJAVA";av.style.display="none";isAdmin=false;$("admin-button").style.display="none";}
     }
-    async function afterLogin(){await loadProfile();const {data,error}=await db.rpc("admin_is_admin");isAdmin=!error&&data===true;updateAccountUI();await refreshHome();}
+    async function restoreFriendChallenge(){
+      if(!currentUser)return;const {data,error}=await db.rpc("get_my_recent_friend_challenge");if(error)throw error;
+      if(data){friendChallengeId=data;localStorage.setItem("kvizolov_friend_"+currentUser.id,data);$("friend-challenge-active").style.display="block";await refreshFriendChallenge();}
+    }
+    async function afterLogin(){await loadProfile();const {data,error}=await db.rpc("admin_is_admin");isAdmin=!error&&data===true;updateAccountUI();await refreshHome();await restoreFriendChallenge();}
     async function init(){
       const {data:{session:existing}}=await db.auth.getSession();session=existing;currentUser=existing?.user||null;
-      if(currentUser){try{await afterLogin();const saved=localStorage.getItem("kvizolov_friend_"+currentUser.id);if(saved){friendChallengeId=saved;$("friend-challenge-active").style.display="block";await refreshFriendChallenge()}}catch(e){toast(e.message||"Greška pri učitavanju računa.")}}
+      if(currentUser){try{await afterLogin();}catch(e){toast(e.message||"Greška pri učitavanju računa.")}}
       else{setAuthMode("login");$("auth-overlay").style.display="flex";updateAccountUI();}
       db.auth.onAuthStateChange((_event,newSession)=>{
         session=newSession;currentUser=newSession?.user||null;
