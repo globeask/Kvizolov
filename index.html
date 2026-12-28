@@ -167,7 +167,7 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none"><path d="M31 12c-8-9-22-2-21 9-9 5-6 19 2 22-1 10 11 15 19 8V12Z" fill="#071521" stroke="#071521" stroke-width="2"/><path d="M33 12c8-9 22-2 21 9 9 5 6 19-2 22 1 10-11 15-19 8V12Z" fill="#071521" stroke="#071521" stroke-width="2"/><path d="M31 13c-7-8-18-2-17 7-8 4-5 16 2 19-1 8 8 12 15 7m2-33c7-8 18-2 17 7 8 4 5 16-2 19 1 8-8 12-15 7M32 13v34" stroke="#00D9E8" stroke-width="3" stroke-linecap="round"/><path d="m43 4-7 12h8l-5 11 15-16h-9l4-7Z" fill="#FFC857"/></svg>
         </span>
-        <span><span class="brand-name">KVIZOLOV</span> <span class="brand-tag">10 SEKUNDI. 1 ULOV.</span></span>
+        <span><span class="brand-name">KVIZOLOV</span><span class="brand-tag">· 10 SEKUNDI. 1 ULOV.</span></span>
       </a>
       <div class="header-right"><span class="online"><i class="dot"></i> DNEVNI IZAZOV</span><button class="btn btn-secondary btn-small" id="admin-button" style="display:none" onclick="location.href='admin.html'">ADMIN</button><button class="btn btn-secondary btn-small" id="account-button" onclick="openAccount()">PRIJAVA</button><span class="avatar" id="user-avatar" aria-label="Korisnik" style="display:none">K</span></div>
     </header>
@@ -442,7 +442,7 @@
         $("streak-count").textContent=streak;$("streak-title").textContent=streak?`${streak} ${streak===1?"dan u nizu":"dana u nizu"}`:"Započni svoj niz!";
         $("streak-copy").textContent=today?"Današnji ulov je spremljen. Vrati se sutra i nastavi niz!":"Odigraj današnji izazov i vrati se sutra po novi ulov.";
         $("monthly-copy").textContent="Službeni rezultati ovog mjeseca zbrajaju se automatski.";
-        const labels=["PO","UT","SR","ČE","PE","SU","NE"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join(" ");
+        const labels=["PO","UT","SR","ČE","PE","SU","NE"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join(" · ");
       }catch(e){console.error(e);toast("Nije moguće učitati ljestvicu ili profil.");}
     }
     async function startQuiz(){
