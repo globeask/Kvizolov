@@ -325,7 +325,7 @@
         <div class="section-head"><div><span class="eyebrow">KOLEKCIJE</span><h2>Otključaj cijele setove</h2></div></div><div class="card ranking-list" id="plus-collections"><p class="muted">Učitavam kolekcije…</p></div>
         <div class="section-head"><div><span class="eyebrow">IGRAJ S PRIJATELJEM</span><h2>Privatni dvoboj</h2></div></div>
         <div class="card friend-panel"><p class="muted">PLUS član može otvoriti dvoboj. Prijatelj se može pridružiti pozivnim kodom; oboje odgovarate na istih 10 pitanja.</p><label class="field">Naziv dvoboja<input id="friend-challenge-title" maxlength="60" placeholder="Npr. Tko je bolji kvizaš?"></label><button class="btn btn-primary" style="margin-top:12px" onclick="createFriendChallenge()">⚔️ STVORI DVOBOJ</button><div class="input-row"><input id="friend-join-code" maxlength="8" placeholder="POZIVNI KOD"><button class="btn btn-secondary" onclick="joinFriendChallenge()">PRIDRUŽI SE</button></div><p class="notice" id="friend-challenge-notice">Dvoboji traju do 48 sati i imaju najviše dva igrača.</p>
-        <div id="friend-challenge-active" style="display:none;margin-top:14px"><div class="row"><div class="pill">KOD: <b id="friend-active-code"></b></div><button class="btn btn-secondary btn-small" onclick="copyFriendCode()">KOPIRAJ KOD</button></div><p class="muted" id="friend-active-status"></p><button class="btn btn-secondary" onclick="startFriendChallenge()">▶ IGRAJ DVOBOJ</button><div id="friend-play-area" style="display:none;margin-top:16px"><div class="quiz-top"><span class="pill">⚔️ DVOBOJ</span><span class="pill">PITANJE <b id="friend-question-number">1 / 10</b></span></div><div class="progress"><span id="friend-progress-bar"></span></div><div class="question-card"><div class="quiz-top"><span class="eyebrow">PRIJATELJSKI IZAZOV</span><span class="timer">◷ <span id="friend-timer">10</span>s</span></div><h2 id="friend-question-text">Učitavanje…</h2><div class="answers" id="friend-answers"></div><div id="friend-feedback"></div></div></div><div id="friend-results" class="notice"></div></div>
+        <div id="friend-challenge-active" style="display:none;margin-top:14px"><div class="row"><div class="pill">KOD: <b id="friend-active-code"></b></div><button class="btn btn-secondary btn-small" onclick="copyFriendCode()">KOPIRAJ KOD</button></div><p class="muted" id="friend-active-status"></p><button class="btn btn-secondary" id="friend-start-button" onclick="startFriendChallenge()">▶ IGRAJ DVOBOJ</button><div id="friend-play-area" style="display:none;margin-top:16px"><div class="quiz-top"><span class="pill">⚔️ DVOBOJ</span><span class="pill">PITANJE <b id="friend-question-number">1 / 10</b></span></div><div class="progress"><span id="friend-progress-bar"></span></div><div class="question-card"><div class="quiz-top"><span class="eyebrow">PRIJATELJSKI IZAZOV</span><span class="timer">◷ <span id="friend-timer">10</span>s</span></div><h2 id="friend-question-text">Učitavanje…</h2><div class="answers" id="friend-answers"></div><div id="friend-feedback"></div></div></div><div id="friend-results" class="notice"></div></div>
         </div>
       </section>
     </main>
@@ -433,16 +433,28 @@
     async function copyFriendCode(){const code=$("friend-active-code").textContent;if(!code)return;try{await navigator.clipboard.writeText(code);toast("Pozivni kod je kopiran.");}catch(e){toast("Označi i kopiraj pozivni kod.");}}
     async function createFriendChallenge(){
       if(!currentUser){openAccount();return}const n=$("friend-challenge-notice");n.textContent="Stvaram dvoboj…";
-      try{const r=await db.rpc("create_friend_challenge",{p_title:$("friend-challenge-title").value.trim()||"Prijateljski dvoboj"});if(r.error)throw r.error;friendChallengeId=r.data.challenge_id;$("friend-active-code").textContent=r.data.invite_code;$("friend-challenge-active").style.display="block";n.textContent="Pošalji kod prijatelju. Čeka se drugi igrač.";await refreshFriendChallenge()}catch(e){n.textContent=e.message||"Ne mogu stvoriti dvoboj."}
+      try{const r=await db.rpc("create_friend_challenge",{p_title:$("friend-challenge-title").value.trim()||"Prijateljski dvoboj"});if(r.error)throw r.error;friendChallengeId=r.data.challenge_id;localStorage.setItem("kvizolov_friend_"+currentUser.id,friendChallengeId);$("friend-active-code").textContent=r.data.invite_code;$("friend-challenge-active").style.display="block";n.textContent="Pošalji kod prijatelju. Čeka se drugi igrač.";await refreshFriendChallenge()}catch(e){n.textContent=e.message||"Ne mogu stvoriti dvoboj."}
     }
     async function joinFriendChallenge(){
       if(!currentUser){openAccount();return}const code=$("friend-join-code").value.trim().toUpperCase();if(!code){$("friend-challenge-notice").textContent="Upiši pozivni kod.";return}
-      try{const r=await db.rpc("join_friend_challenge",{p_invite_code:code});if(r.error)throw r.error;friendChallengeId=r.data.challenge_id;$("friend-active-code").textContent=code;$("friend-challenge-active").style.display="block";$("friend-challenge-notice").textContent="Uspješno si se pridružio dvoboju.";await refreshFriendChallenge()}catch(e){$("friend-challenge-notice").textContent=e.message||"Ne mogu se pridružiti."}
+      try{const r=await db.rpc("join_friend_challenge",{p_invite_code:code});if(r.error)throw r.error;friendChallengeId=r.data.challenge_id;localStorage.setItem("kvizolov_friend_"+currentUser.id,friendChallengeId);$("friend-active-code").textContent=code;$("friend-challenge-active").style.display="block";$("friend-challenge-notice").textContent="Uspješno si se pridružio dvoboju.";await refreshFriendChallenge()}catch(e){$("friend-challenge-notice").textContent=e.message||"Ne mogu se pridružiti."}
     }
     async function refreshFriendChallenge(){
       if(!friendChallengeId)return;const r=await db.rpc("get_friend_challenge",{p_challenge_id:friendChallengeId});if(r.error)throw r.error;const d=r.data;
       $("friend-active-code").textContent=d.invite_code;$("friend-active-status").textContent=d.status==="completed"?"Dvoboj je završen.":d.members.length<2?"Čekamo drugog igrača.":"Oba igrača su spremna — započnite svoj pokušaj.";
-      $("friend-results").innerHTML=d.members.map(m=>escapeHtml(m.username)+": "+(m.completed?m.score+" bod. · "+m.correct_answers+"/10 točnih":"nije završio")).join("<br>")
+      const members=d.members||[];const finished=members.length===2&&members.every(m=>m.completed);
+      if(finished){
+        const sorted=[...members].sort((a,b)=>Number(b.score||0)-Number(a.score||0)||Number(b.correct_answers||0)-Number(a.correct_answers||0)||Number(a.total_time_ms||0)-Number(b.total_time_ms||0));
+        const tied=Number(sorted[0].score||0)===Number(sorted[1].score||0)&&Number(sorted[0].correct_answers||0)===Number(sorted[1].correct_answers||0)&&Number(sorted[0].total_time_ms||0)===Number(sorted[1].total_time_ms||0);
+        const winner=sorted[0],loser=sorted[1];
+        $("friend-results").className="notice friend-result-banner";
+        $("friend-results").innerHTML=tied?'<div class="result-icon">🤝</div><h3>NERIJEŠENO!</h3><p>Oba igrača imaju jednak rezultat.</p>': '<div class="result-icon">🏆</div><span class="eyebrow">POBJEDNIK DVOBOJA</span><h2>'+escapeHtml(winner.username)+'</h2><p><b>'+escapeHtml(winner.username)+': '+Number(winner.score||0)+' bod. · '+Number(winner.correct_answers||0)+'/10 točnih</b></p><p>'+escapeHtml(loser.username)+': '+Number(loser.score||0)+' bod. · '+Number(loser.correct_answers||0)+'/10 točnih</p><p><b>'+escapeHtml(loser.username)+', više sreće drugi put!</b></p>';
+        $("friend-start-button").style.display="none";
+      }else{
+        $("friend-results").className="notice";
+        $("friend-results").innerHTML=members.map(m=>escapeHtml(m.username)+": "+(m.completed?Number(m.score||0)+" bod. · "+Number(m.correct_answers||0)+"/10 točnih":"nije završio")).join("<br>");
+        $("friend-start-button").style.display="inline-flex";
+      }
     }
     async function startFriendChallenge(){
       if(!friendChallengeId)return;try{const r=await db.rpc("start_friend_challenge",{p_challenge_id:friendChallengeId});if(r.error)throw r.error;friendPosition=Number(r.data.position);friendQuestion={text:r.data.question,options:r.data.options};$("friend-play-area").style.display="block";renderFriendQuestion(Number(r.data.remaining_seconds||10))}catch(e){$("friend-challenge-notice").textContent=e.message||"Ne mogu pokrenuti dvoboj."}
@@ -518,7 +530,7 @@
     async function afterLogin(){await loadProfile();const {data,error}=await db.rpc("admin_is_admin");isAdmin=!error&&data===true;updateAccountUI();await refreshHome();}
     async function init(){
       const {data:{session:existing}}=await db.auth.getSession();session=existing;currentUser=existing?.user||null;
-      if(currentUser){try{await afterLogin()}catch(e){toast(e.message||"Greška pri učitavanju računa.")}}
+      if(currentUser){try{await afterLogin();const saved=localStorage.getItem("kvizolov_friend_"+currentUser.id);if(saved){friendChallengeId=saved;$("friend-challenge-active").style.display="block";await refreshFriendChallenge()}}catch(e){toast(e.message||"Greška pri učitavanju računa.")}}
       else{setAuthMode("login");$("auth-overlay").style.display="flex";updateAccountUI();}
       db.auth.onAuthStateChange((_event,newSession)=>{
         session=newSession;currentUser=newSession?.user||null;
