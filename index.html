@@ -423,6 +423,39 @@
       }catch(e){toast(e.message||"Odgovor nije spremljen.");plusBusy=false}
     }
 
+
+    async function createFriendChallenge(){
+      if(!currentUser){openAccount();return}const n=$("friend-challenge-notice");n.textContent="Stvaram dvoboj…";
+      try{const r=await db.rpc("create_friend_challenge",{p_title:$("friend-challenge-title").value.trim()||"Prijateljski dvoboj"});if(r.error)throw r.error;friendChallengeId=r.data.challenge_id;$("friend-active-code").textContent=r.data.invite_code;$("friend-challenge-active").style.display="block";n.textContent="Pošalji kod prijatelju. Čeka se drugi igrač.";await refreshFriendChallenge()}catch(e){n.textContent=e.message||"Ne mogu stvoriti dvoboj."}
+    }
+    async function joinFriendChallenge(){
+      if(!currentUser){openAccount();return}const code=$("friend-join-code").value.trim().toUpperCase();if(!code){$("friend-challenge-notice").textContent="Upiši pozivni kod.";return}
+      try{const r=await db.rpc("join_friend_challenge",{p_invite_code:code});if(r.error)throw r.error;friendChallengeId=r.data.challenge_id;$("friend-active-code").textContent=code;$("friend-challenge-active").style.display="block";$("friend-challenge-notice").textContent="Uspješno si se pridružio dvoboju.";await refreshFriendChallenge()}catch(e){$("friend-challenge-notice").textContent=e.message||"Ne mogu se pridružiti."}
+    }
+    async function refreshFriendChallenge(){
+      if(!friendChallengeId)return;const r=await db.rpc("get_friend_challenge",{p_challenge_id:friendChallengeId});if(r.error)throw r.error;const d=r.data;
+      $("friend-active-code").textContent=d.invite_code;$("friend-active-status").textContent=d.status==="completed"?"Dvoboj je završen.":d.members.length<2?"Čekamo drugog igrača.":"Oba igrača su spremna — započnite svoj pokušaj.";
+      $("friend-results").innerHTML=d.members.map(m=>escapeHtml(m.username)+": "+(m.completed?m.score+" bod. · "+m.correct_answers+"/10 točnih":"nije završio")).join("<br>")
+    }
+    async function startFriendChallenge(){
+      if(!friendChallengeId)return;try{const r=await db.rpc("start_friend_challenge",{p_challenge_id:friendChallengeId});if(r.error)throw r.error;friendPosition=Number(r.data.position);friendQuestion={text:r.data.question,options:r.data.options};$("friend-play-area").style.display="block";renderFriendQuestion(Number(r.data.remaining_seconds||10))}catch(e){$("friend-challenge-notice").textContent=e.message||"Ne mogu pokrenuti dvoboj."}
+    }
+    function renderFriendQuestion(seconds=10){
+      clearInterval(friendTimerInterval);clearTimeout(friendTimeout);friendBusy=false;$("friend-question-number").textContent=friendPosition+" / 10";$("friend-progress-bar").style.width=(friendPosition*10)+"%";$("friend-question-text").textContent=friendQuestion.text;
+      const opts=shuffle(friendQuestion.options.map((label,index)=>({label,index})));$("friend-answers").innerHTML=opts.map((x,i)=>'<button class="answer" data-index="'+x.index+'" onclick="chooseFriendAnswer('+x.index+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(x.label)+'</span></button>').join("");
+      $("friend-feedback").textContent="";friendDeadline=performance.now()+Math.max(1,seconds)*1000;const tick=()=>$("friend-timer").textContent=Math.max(0,Math.ceil((friendDeadline-performance.now())/1000));tick();friendTimerInterval=setInterval(tick,100);friendTimeout=setTimeout(()=>submitFriendAnswer(null),Math.max(1,seconds)*1000+80)
+    }
+    async function chooseFriendAnswer(i){if(!friendBusy)await submitFriendAnswer(i)}
+    async function submitFriendAnswer(i){
+      if(friendBusy||!friendChallengeId)return;friendBusy=true;clearInterval(friendTimerInterval);clearTimeout(friendTimeout);document.querySelectorAll("#friend-answers .answer").forEach(b=>b.disabled=true);
+      try{const r=await db.rpc("submit_friend_challenge_answer",{p_challenge_id:friendChallengeId,p_position:friendPosition,p_selected_option:i});if(r.error)throw r.error;const d=r.data;
+        document.querySelectorAll("#friend-answers .answer").forEach(b=>{const ix=Number(b.dataset.index);if(ix===Number(d.correct_option))b.classList.add("correct");if(i!==null&&ix===i&&!d.is_correct)b.classList.add("wrong")});
+        $("friend-feedback").className="feedback "+(d.is_correct?"correct":"wrong");$("friend-feedback").textContent=i===null?"VRIJEME ISTEKLO":d.is_correct?"TOČNO! +"+d.points+" bodova":"NETOČNO";
+        await new Promise(resolve=>setTimeout(resolve,1000));if(d.completed){$("friend-play-area").style.display="none";await refreshFriendChallenge();return}
+        friendPosition=Number(d.position);friendQuestion={text:d.question,options:d.options};renderFriendQuestion(10)
+      }catch(e){friendBusy=false;$("friend-challenge-notice").textContent=e.message||"Odgovor nije spremljen."}
+    }
+
     function openAccount(){
       if(currentUser){authMode="account";$('auth-title').textContent="Tvoj Kvizolov račun";$('auth-copy').textContent=`Prijavljen si kao ${currentUser.email||"igrač"}.`;$("username-wrap").style.display="block";$("email-wrap").style.display="none";$("auth-email").required=false;$("auth-username").value=currentProfile?.username||"";$("auth-password").style.display="none";$("auth-password").required=false;$("auth-submit").textContent="SPREMI KORISNIČKO IME";$("auth-switch").style.display="none";$("auth-logout").style.display="block";$("auth-message").textContent="Korisničko ime mora imati 3–20 znakova.";}
       else {setAuthMode("login");}
@@ -610,7 +643,7 @@
       const ms=Math.max(0,hi-now.getTime()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);$("midnight-countdown").textContent=[h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
     }
     window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
-    window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
+    window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.createFriendChallenge=createFriendChallenge;window.joinFriendChallenge=joinFriendChallenge;window.startFriendChallenge=startFriendChallenge;window.chooseFriendAnswer=chooseFriendAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
     init();
   </script>
 </body>
