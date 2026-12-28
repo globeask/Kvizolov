@@ -385,6 +385,44 @@
       document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
       window.scrollTo({top:0,behavior:"smooth"});
     }
+
+    function openPlus(){showView("plus");loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."))}
+    async function loadPlusHub(){
+      if(!currentUser){$("plus-status-title").textContent="Prijava je potrebna";$("plus-status-copy").textContent="Prijavi se kako bi provjerio PLUS status i značke.";$("plus-start").disabled=true;$("plus-leaderboard").innerHTML='<p class="muted">Prijavi se za PLUS ljestvicu.</p>';$("plus-badges").innerHTML='<p class="muted">Prijavi se za pregled znački.</p>';return}
+      const r=await db.rpc("get_plus_status");if(r.error)throw r.error;const st=r.data,active=!!st.is_plus;
+      $("plus-status-title").textContent=active?"PLUS članstvo aktivno":"PLUS članstvo nije aktivno";
+      $("plus-status-copy").textContent=active?(st.challenge_available?"Današnji PLUS izazov je spreman.":"Današnji PLUS izazov još nije objavljen."):"Ovaj dio je zaključan dok PLUS članstvo nije aktivirano.";
+      $("plus-start").disabled=!active||!st.challenge_available||st.attempt_status==="completed";
+      $("plus-start").textContent=st.attempt_status==="started"?"NASTAVI PLUS KVIZ":st.attempt_status==="completed"?"DANAŠNJI PLUS KVIZ ZAVRŠEN":"⚡ ZAPOČNI PLUS KVIZ";
+      $("plus-notice").textContent=active?"PLUS rezultati su odvojeni od glavne ljestvice.":"Članstvo i naplata još nisu aktivirani. Trenutačno se ništa ne naplaćuje.";
+      $("plus-play-area").style.display="none";$("plus-result").style.display="none";
+      if(active){const l=await db.rpc("get_plus_weekly_leaderboard");if(l.error)throw l.error;$("plus-leaderboard").innerHTML=l.data&&l.data.length?l.data.map(p=>'<div class="leader-row"><span class="rank">'+p.player_rank+'</span><span class="leader-name">'+escapeHtml(p.username||"Igrač")+'</span><span class="leader-score">'+Number(p.total_score||0).toLocaleString("hr-HR")+' bod.</span>'+(Number(p.player_rank)===1?"🥇":"")+'</div>').join(""):'<p class="muted">Tjedna PLUS ljestvica čeka prve rezultate.</p>'}
+      else $("plus-leaderboard").innerHTML='<p class="muted">Tjedna ljestvica prikazuje se PLUS članovima.</p>';
+      const b=await db.rpc("get_my_badges");if(b.error)throw b.error;$("plus-badges").innerHTML=(b.data||[]).map(x=>'<div class="leader-row"><span class="medal">'+escapeHtml(x.icon)+'</span><span class="leader-name">'+escapeHtml(x.name)+'<small class="muted" style="display:block;font-weight:400">'+escapeHtml(x.description)+'</small></span><span class="pill">'+(x.unlocked?"OTKLJUČANO":"ZAKLJUČANO")+'</span></div>').join("")||'<p class="muted">Zasad nema definiranih znački.</p>';
+    }
+    async function startPlusQuiz(){
+      if(!currentUser){openAccount();return}$("plus-result").style.display="none";
+      try{const st=await db.rpc("get_plus_status");if(st.error)throw st.error;if(!st.data.is_plus)throw new Error("Za PLUS izazov potrebna je aktivna PLUS pretplata.");
+        const r=st.data.attempt_status==="started"?await db.rpc("resume_plus_quiz"):await db.rpc("start_plus_quiz");if(r.error)throw r.error;loadPlusQuestion(r.data)
+      }catch(e){toast(e.message||"PLUS kviz nije moguće pokrenuti.")}
+    }
+    function loadPlusQuestion(d){plusAttemptId=d.attempt_id;plusPosition=Number(d.position||1);plusScore=Number(d.score||0);plusCorrect=Number(d.correct_answers||0);plusQuestion={text:d.question,options:d.options};$("plus-play-area").style.display="block";$("plus-live-score").textContent=plusScore;renderPlusQuestion(Number(d.remaining_seconds??10))}
+    function renderPlusQuestion(seconds=10){
+      clearInterval(plusTimerInterval);clearTimeout(plusTimeout);plusBusy=false;$("plus-question-number").textContent=plusPosition+" / 10";$("plus-progress-bar").style.width=(plusPosition*10)+"%";$("plus-question-text").textContent=plusQuestion.text;$("plus-live-score").textContent=plusScore;
+      const opts=shuffle(plusQuestion.options.map((label,index)=>({label,index})));$("plus-answers").innerHTML=opts.map((x,i)=>'<button class="answer" data-index="'+x.index+'" onclick="choosePlusAnswer('+x.index+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(x.label)+'</span></button>').join("");
+      $("plus-feedback").textContent="";$("plus-feedback").className="";plusDeadline=performance.now()+Math.max(1,seconds)*1000;const tick=()=>$("plus-timer").textContent=Math.max(0,Math.ceil((plusDeadline-performance.now())/1000));tick();plusTimerInterval=setInterval(tick,100);plusTimeout=setTimeout(()=>submitPlusAnswer(null),Math.max(1,seconds)*1000+80)
+    }
+    async function choosePlusAnswer(i){if(!plusBusy)await submitPlusAnswer(i)}
+    async function submitPlusAnswer(i){
+      if(plusBusy||!plusAttemptId)return;plusBusy=true;clearInterval(plusTimerInterval);clearTimeout(plusTimeout);document.querySelectorAll("#plus-answers .answer").forEach(b=>b.disabled=true);
+      try{const r=await db.rpc("submit_plus_quiz_answer",{p_attempt_id:plusAttemptId,p_position:plusPosition,p_selected_option:i});if(r.error)throw r.error;const d=r.data;plusScore=Number(d.score||plusScore);plusCorrect=Number(d.correct_answers||plusCorrect);
+        document.querySelectorAll("#plus-answers .answer").forEach(b=>{const ix=Number(b.dataset.index);if(ix===Number(d.correct_option))b.classList.add("correct");if(i!==null&&ix===i&&!d.is_correct)b.classList.add("wrong")});
+        const fb=$("plus-feedback");fb.className="feedback "+(d.is_correct?"correct":"wrong");fb.textContent=i===null?"VRIJEME ISTEKLO — točan odgovor je označen.":d.is_correct?"TOČNO! +"+d.points+" bodova":"NETOČNO — točan odgovor je označen.";
+        await new Promise(resolve=>setTimeout(resolve,1200));if(d.completed){$("plus-play-area").style.display="none";$("plus-result").style.display="block";$("plus-final-score").textContent=plusScore.toLocaleString("hr-HR");$("plus-result-copy").textContent=plusCorrect+"/10 točnih odgovora. Značke su ažurirane.";await loadPlusHub();return}
+        plusPosition=Number(d.position);plusQuestion={text:d.question,options:d.options};renderPlusQuestion(10)
+      }catch(e){toast(e.message||"Odgovor nije spremljen.");plusBusy=false}
+    }
+
     function openAccount(){
       if(currentUser){authMode="account";$('auth-title').textContent="Tvoj Kvizolov račun";$('auth-copy').textContent=`Prijavljen si kao ${currentUser.email||"igrač"}.`;$("username-wrap").style.display="block";$("email-wrap").style.display="none";$("auth-email").required=false;$("auth-username").value=currentProfile?.username||"";$("auth-password").style.display="none";$("auth-password").required=false;$("auth-submit").textContent="SPREMI KORISNIČKO IME";$("auth-switch").style.display="none";$("auth-logout").style.display="block";$("auth-message").textContent="Korisničko ime mora imati 3–20 znakova.";}
       else {setAuthMode("login");}
@@ -572,7 +610,7 @@
       const ms=Math.max(0,hi-now.getTime()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);$("midnight-countdown").textContent=[h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
     }
     window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
-    window.showView=showView;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
+    window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
     init();
   </script>
 </body>
