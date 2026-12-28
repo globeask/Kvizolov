@@ -387,7 +387,7 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
 
-    function openPlus(){showView("plus");loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."))}
+    function openPlus(){showView("plus");$("plus-play-area").style.display="none";$("plus-result").style.display="none";loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."))}
     async function loadPlusHub(){
       if(!currentUser){$("plus-status-title").textContent="Prijava je potrebna";$("plus-status-copy").textContent="Prijavi se kako bi provjerio PLUS status i značke.";$("plus-start").disabled=true;$("plus-leaderboard").innerHTML='<p class="muted">Prijavi se za PLUS ljestvicu.</p>';$("plus-badges").innerHTML='<p class="muted">Prijavi se za pregled znački.</p>';return}
       const r=await db.rpc("get_plus_status");if(r.error)throw r.error;const st=r.data,active=!!st.is_plus;
@@ -396,7 +396,6 @@
       $("plus-start").disabled=!active||!st.challenge_available||st.attempt_status==="completed";
       $("plus-start").textContent=st.attempt_status==="started"?"NASTAVI PLUS KVIZ":st.attempt_status==="completed"?"DANAŠNJI PLUS KVIZ ZAVRŠEN":"⚡ ZAPOČNI PLUS KVIZ";
       $("plus-notice").textContent=active?"PLUS rezultati su odvojeni od glavne ljestvice.":"Članstvo i naplata još nisu aktivirani. Trenutačno se ništa ne naplaćuje.";
-      $("plus-play-area").style.display="none";$("plus-result").style.display="none";
       if(active){const l=await db.rpc("get_plus_weekly_leaderboard");if(l.error)throw l.error;$("plus-leaderboard").innerHTML=l.data&&l.data.length?l.data.map(p=>'<div class="leader-row"><span class="rank">'+p.player_rank+'</span><span class="leader-name">'+escapeHtml(p.username||"Igrač")+'</span><span class="leader-score">'+Number(p.total_score||0).toLocaleString("hr-HR")+' bod.</span>'+(Number(p.player_rank)===1?"🥇":"")+'</div>').join(""):'<p class="muted">Tjedna PLUS ljestvica čeka prve rezultate.</p>'}
       else $("plus-leaderboard").innerHTML='<p class="muted">Tjedna ljestvica prikazuje se PLUS članovima.</p>';
       const b=await db.rpc("get_my_badges");if(b.error)throw b.error;
