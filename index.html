@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121f">
   <meta name="description" content="Kvizolov — dnevni kviz, izazovi i natjecanje.">
-  <title>Kvizolov — 7 sekundi. 1 ulov.</title>
+  <title>Kvizolov — 10 sekundi. 1 ulov.</title>
   <style>
     :root{
       --bg:#08121f;--panel:#101f30;--panel2:#14283b;--panel3:#1b344a;
@@ -93,7 +93,7 @@
     .letter{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:#29445b;color:#c5d6e5;font-size:.8rem}
     .answer.correct{border-color:var(--green);background:#123d38}.answer.correct .letter{background:#1a745e;color:white}
     .answer.wrong{border-color:var(--red);background:#452631}.answer.wrong .letter{background:#8c3549;color:white}
-    .feedback{margin-top:16px;padding:13px 15px;border-radius:12px;background:#0b1a29;color:#c5d6e5;line-height:1.5}
+    .feedback{margin-top:16px;padding:13px 15px;border-radius:12px;background:#0b1a29;color:#c5d6e5;line-height:1.5;font-weight:850}.feedback.correct{background:#123d38;color:#70f0c0;border:1px solid #2d927e}.feedback.wrong{background:#452631;color:#ff9baa;border:1px solid #a9475a}
     .quiz-footer{display:flex;align-items:center;justify-content:space-between;margin-top:17px;color:var(--muted);font-size:.85rem}
     .result-card{text-align:center;max-width:620px;margin:0 auto;padding:34px 26px}
     .result-icon{font-size:3.6rem;margin-bottom:8px}
@@ -167,7 +167,7 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none"><path d="M31 12c-8-9-22-2-21 9-9 5-6 19 2 22-1 10 11 15 19 8V12Z" fill="#071521" stroke="#071521" stroke-width="2"/><path d="M33 12c8-9 22-2 21 9 9 5 6 19-2 22 1 10-11 15-19 8V12Z" fill="#071521" stroke="#071521" stroke-width="2"/><path d="M31 13c-7-8-18-2-17 7-8 4-5 16 2 19-1 8 8 12 15 7m2-33c7-8 18-2 17 7 8 4 5 16-2 19 1 8-8 12-15 7M32 13v34" stroke="#00D9E8" stroke-width="3" stroke-linecap="round"/><path d="m43 4-7 12h8l-5 11 15-16h-9l4-7Z" fill="#FFC857"/></svg>
         </span>
-        <span><span class="brand-name">KVIZOLOV</span><span class="brand-tag">7 SEKUNDI. 1 ULOV.</span></span>
+        <span><span class="brand-name">KVIZOLOV</span><span class="brand-tag">10 SEKUNDI. 1 ULOV.</span></span>
       </a>
       <div class="header-right"><span class="online"><i class="dot"></i> DNEVNI IZAZOV</span><button class="btn btn-secondary btn-small" id="admin-button" style="display:none" onclick="location.href='admin.html'">ADMIN</button><button class="btn btn-secondary btn-small" id="account-button" onclick="openAccount()">PRIJAVA</button><span class="avatar" id="user-avatar" aria-label="Korisnik" style="display:none">K</span></div>
     </header>
@@ -177,8 +177,8 @@
         <div class="hero">
           <div class="hero-copy">
             <span class="eyebrow">DNEVNI IZAZOV · NOVA RUNDA</span>
-            <h1>7 sekundi.<br><span class="gradient-text">1 ulov.</span></h1>
-            <p class="muted">Svi igraju istih 10 pitanja. Sedam sekundi za svaki odgovor. Jedan službeni pokušaj dnevno — novi izazov otključava se u ponoć.</p>
+            <h1>10 sekundi.<br><span class="gradient-text">1 ulov.</span></h1>
+            <p class="muted">Svi igraju istih 10 pitanja. Deset sekundi za svaki odgovor. Jedan službeni pokušaj dnevno — novi izazov otključava se u ponoć.</p>
             <div class="hero-actions">
               <button class="btn btn-primary" onclick="startQuiz()">▶ ZAPOČNI KVIZ</button>
               <button class="btn btn-secondary" onclick="showView('ranking')">🏆 POGLEDAJ LJESTVICU</button>
@@ -250,7 +250,7 @@
           <div class="result-icon">⚡</div>
           <span class="eyebrow">DNEVNI IZAZOV</span>
           <h2>Jesi li spreman za ulov?</h2>
-          <p class="muted">Imaš 10 pitanja i 7 sekundi za svaki odgovor. Vrijeme počinje tek kad pritisneš gumb ispod.</p><p class="notice" id="quiz-status" role="status" aria-live="polite"></p>
+          <p class="muted">Imaš 10 pitanja i 10 sekundi za svaki odgovor. Vrijeme počinje tek kad pritisneš gumb ispod.</p><p class="notice" id="quiz-status" role="status" aria-live="polite"></p>
           <div class="hero-actions" style="justify-content:center;margin-top:22px">
             <button class="btn btn-primary" onclick="beginQuiz()">⚡ KRENI S KVIZOM</button>
             <button class="btn btn-secondary" onclick="showView('home')">NAZAD</button>
@@ -260,7 +260,7 @@
           <div class="quiz-top"><span class="pill">⚡ DNEVNI KVIZ</span><span class="pill">PITANJE <b id="question-number">1 / 10</b></span></div>
           <div class="progress"><span id="progress-bar"></span></div>
           <div class="question-card">
-            <div class="quiz-top"><span class="eyebrow" id="category">OPĆE ZNANJE</span><span class="timer">◷ <span id="timer">7</span>s</span></div>
+            <div class="quiz-top"><span class="eyebrow" id="category">OPĆE ZNANJE</span><span class="timer">◷ <span id="timer">10</span>s</span></div>
             <h2 id="question-text">Učitavanje pitanja…</h2>
             <div class="answers" id="answers"></div>
             <div id="feedback" aria-live="polite"></div>
@@ -481,17 +481,17 @@
     }
     function loadQuestionPayload(data,resuming){
       attemptId=data.attempt_id;position=Number(data.position||1);totalScore=Number(data.score||0);correctCount=Number(data.correct_answers||0);
-      question={id:data.question_id,text:data.question,options:data.options};quizActive=true;$("quiz-ready").style.display="none";$("quiz-play-area").style.display="block";renderQuestion(Number(data.remaining_seconds??data.time_limit_seconds??7));
+      question={id:data.question_id,text:data.question,options:data.options};quizActive=true;$("quiz-ready").style.display="none";$("quiz-play-area").style.display="block";renderQuestion(Number(data.remaining_seconds??data.time_limit_seconds??10));
     }
     function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-    function renderQuestion(seconds=7){
+    function renderQuestion(seconds=10){
       clearInterval(timerInterval);clearTimeout(timeoutHandle);answerBusy=false;
       $("question-number").textContent=`${position} / 10`;$("progress-bar").style.width=`${position*10}%`;
       $("category").textContent="DNEVNO PITANJE";$("question-text").textContent=question.text;$("live-score").textContent=totalScore;
       // Options are shuffled separately in each browser; original indexes are sent to the server.
       shuffledOptions=shuffle(question.options.map((label,index)=>({label,index})));
       $("answers").innerHTML=shuffledOptions.map((item,i)=>`<button class="answer" data-index="${item.index}" onclick="chooseAnswer(${item.index})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(item.label)}</span></button>`).join("");
-      $("feedback").textContent="";questionDeadline=performance.now()+Math.max(1,seconds)*1000;
+      $("feedback").textContent="";$("feedback").className="";questionDeadline=performance.now()+Math.max(1,seconds)*1000;
       const tick=()=>{const left=Math.max(0,Math.ceil((questionDeadline-performance.now())/1000));$("timer").textContent=left;$("timer").style.color=left<=3?"var(--red)":"var(--cyan)";};tick();timerInterval=setInterval(tick,100);
       timeoutHandle=setTimeout(()=>submitAnswer(null),Math.max(1,seconds)*1000+80);
     }
@@ -502,8 +502,23 @@
       try{
         const {data,error}=await db.rpc("submit_quiz_answer",{p_attempt_id:attemptId,p_position:position,p_selected_option:originalIndex});if(error)throw error;
         totalScore=Number(data.score??totalScore);correctCount=Number(data.correct_answers??correctCount);$("live-score").textContent=totalScore;
+        const correctIndex=Number(data.correct_option);
+        document.querySelectorAll(".answer").forEach(b=>{
+          const optionIndex=Number(b.dataset.index);
+          if(optionIndex===correctIndex)b.classList.add("correct");
+          if(originalIndex!==null&&optionIndex===Number(originalIndex)&&!data.is_correct)b.classList.add("wrong");
+        });
+        const correctText=question.options?.[correctIndex]??"";
+        const feedback=$("feedback");
+        feedback.className="feedback "+(data.is_correct?"correct":"wrong");
+        feedback.textContent=originalIndex===null
+          ? `VRIJEME ISTEKLO — točan odgovor: ${correctText}`
+          : data.is_correct
+            ? `TOČNO! +${Number(data.points||0)} bodova`
+            : `NETOČNO — točan odgovor: ${correctText}`;
+        await new Promise(resolve=>setTimeout(resolve,1500));
         if(data.completed){quizActive=false;finishQuiz(data);return;}
-        position=Number(data.position);question={id:data.question_id,text:data.question,options:data.options};renderQuestion(Number(data.time_limit_seconds||7));
+        position=Number(data.position);question={id:data.question_id,text:data.question,options:data.options};renderQuestion(Number(data.time_limit_seconds||10));
       }catch(e){
         console.error(e);if((e.message||"").includes("Vrijeme za odgovor još nije isteklo")){answerBusy=false;timeoutHandle=setTimeout(()=>submitAnswer(null),250);return;}
         toast(e.message||"Odgovor nije spremljen. Pokušaj nastaviti.");answerBusy=false;
@@ -517,7 +532,7 @@
     }
     function setRankingTab(){refreshRanking().catch(e=>toast(e.message||"Greška ljestvice."));}
     async function copyInvite(){
-      const name=$("friend-name").value.trim();const text=`${name?name+", izazivam te":"Izazivam te"} na Kvizolovu! 7 sekundi. 1 ulov. Odigraj dnevni kviz i pokušaj osvojiti više bodova.`;
+      const name=$("friend-name").value.trim();const text=`${name?name+", izazivam te":"Izazivam te"} na Kvizolovu! 10 sekundi. 1 ulov. Odigraj dnevni kviz i pokušaj osvojiti više bodova.`;
       try{await navigator.clipboard.writeText(text);toast("Poziv je kopiran. Pošalji ga prijatelju!");}catch(e){toast("Preglednik ne dopušta kopiranje. Označi tekst pozivnice i kopiraj ga.");}
     }
     function updateMidnightCountdown(){
