@@ -23,7 +23,7 @@
     .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
     .brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--cyan),#168bff);display:grid;place-items:center;box-shadow:0 0 28px #00d9e844}
     .brand-mark svg{width:30px;height:30px}
-    .brand-name{font-weight:950;letter-spacing:.045em;font-size:1.16rem}
+    .brand-name{display:block;font-weight:950;letter-spacing:.045em;font-size:1.16rem}
     .brand-tag{display:block;font-size:.64rem;letter-spacing:.18em;color:var(--cyan);font-weight:800;margin-top:2px}
     .header-right{display:flex;align-items:center;gap:10px}
     .online{display:flex;align-items:center;gap:7px;color:#b9c9d8;font-size:.78rem;background:#112437;padding:9px 12px;border:1px solid var(--line);border-radius:999px}
@@ -116,7 +116,7 @@
     .daily-panel h3{margin:8px 0}.daily-panel .muted{font-size:.88rem;margin-bottom:0}
     .streak-number{font-size:2.1rem;font-weight:950;letter-spacing:-.06em;color:var(--yellow)}
     .streak-days{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
-    .streak-day{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#1a3045;color:#8da5b8;font-size:.7rem;font-weight:900;border:1px solid #294157}
+    .streak-day{width:34px;height:30px;border-radius:9px;display:grid;place-items:center;background:#1a3045;color:#8da5b8;font-size:.62rem;font-weight:900;border:1px solid #294157}
     .streak-day.done{background:#164a49;color:#70f0c0;border-color:#2d927e}
     .monthly-meter{height:9px;background:#1a3045;border-radius:99px;overflow:hidden;margin:13px 0 8px}
     .monthly-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:99px;transition:width .4s}
@@ -217,7 +217,7 @@
           <article class="card daily-panel">
             <span class="eyebrow">TVOJ DNEVNI NIZ</span><div class="streak-number"><span id="streak-count">0</span> 🔥</div>
             <h3 id="streak-title">Započni svoj niz!</h3><p class="muted" id="streak-copy">Odigraj današnji izazov i vrati se sutra po novi ulov.</p>
-            <div class="streak-days" id="streak-days"><span class="streak-day">P</span><span class="streak-day">U</span><span class="streak-day">S</span><span class="streak-day">Č</span><span class="streak-day">P</span><span class="streak-day">S</span><span class="streak-day">N</span></div>
+            <div class="streak-days" id="streak-days" aria-label="Dani u tjednu"><span class="streak-day">PO</span><span class="streak-day">UT</span><span class="streak-day">SR</span><span class="streak-day">ČE</span><span class="streak-day">PE</span><span class="streak-day">SU</span><span class="streak-day">NE</span></div>
           </article>
           <article class="card daily-panel">
             <span class="eyebrow">MJESEČNI LOV NA BODOVE</span><h3><span id="monthly-points">0</span> bodova</h3>
@@ -442,7 +442,7 @@
         $("streak-count").textContent=streak;$("streak-title").textContent=streak?`${streak} ${streak===1?"dan u nizu":"dana u nizu"}`:"Započni svoj niz!";
         $("streak-copy").textContent=today?"Današnji ulov je spremljen. Vrati se sutra i nastavi niz!":"Odigraj današnji izazov i vrati se sutra po novi ulov.";
         $("monthly-copy").textContent="Službeni rezultati ovog mjeseca zbrajaju se automatski.";
-        const labels=["P","U","S","Č","P","S","N"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join("");
+        const labels=["PO","UT","SR","ČE","PE","SU","NE"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join("");
       }catch(e){console.error(e);toast("Nije moguće učitati ljestvicu ili profil.");}
     }
     async function startQuiz(){
