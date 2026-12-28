@@ -136,9 +136,13 @@
     .prize-details strong{font-size:.83rem;margin-bottom:5px}
     .prize-details span{font-size:.75rem;color:var(--muted)}
     .prize-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;color:var(--muted);font-size:.76rem}
-    .friend-panel{padding:24px;max-width:650px}
+    .friend-panel{padding:24px;max-width:650px;box-sizing:border-box;width:100%}
     .friend-panel .feature-icon{width:52px;height:52px;font-size:1.5rem}
-    .input-row{display:flex;gap:9px;margin-top:18px}
+    .friend-panel .field{display:block;width:100%;box-sizing:border-box}
+    .friend-panel .field input{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:8px}
+    .friend-panel .input-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px;width:100%}
+    .friend-panel .input-row input{display:block;width:100%;max-width:100%;min-height:54px;box-sizing:border-box;font-size:1rem;letter-spacing:.08em}
+    .friend-panel .input-row .btn{width:100%;min-height:54px}
     input{min-width:0;flex:1;background:#0b1a29;border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);font:inherit}
     input:focus{outline:2px solid #00d9e866;border-color:var(--cyan)}
     .notice{font-size:.8rem;color:var(--muted);margin-top:12px;line-height:1.5}
