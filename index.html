@@ -234,7 +234,12 @@
           <article class="card feature"><div class="feature-icon">⚔️</div><h3>Izazovi ekipu</h3><p>Pošalji poziv prijateljima i usporedite svoje rezultate.</p></article>
         </div>
 
-        <div class="section-head"><div><span class="eyebrow">14-DNEVNI POREDAK</span><h2>Najbolji u ovom natjecanju</h2></div><button class="btn btn-secondary btn-small" onclick="showView('ranking')">Cijela ljestvica →</button></div>
+        <div class="section-head"><div><span class="eyebrow">DODATNA IGRA</span><h2>Kvizolov PLUS</h2></div><span class="pill">1,99 € / MJESEČNO</span></div>
+        <div class="card prize-card">
+          <div class="prize-top"><div><span class="prize-kicker">DODATNA ZABAVA · BEZ PAY-TO-WIN</span><h3>5 bonus pitanja svaki dan</h3><p class="muted">PLUS donosi zaseban dnevni bonus kviz za vježbu, osobne rekorde i dodatnu statistiku. Bonus pitanja ne ulaze u glavnu ljestvicu i ne povećavaju šansu za glavnu nagradu.</p></div><div class="prize-art" aria-hidden="true">⭐</div></div>
+          <div class="rules-list"><div><b>01</b><span>Glavni dnevni kviz ostaje isti za sve: 10 istih pitanja, jedan službeni pokušaj i ista pravila bodovanja.</span></div><div><b>02</b><span>PLUS član dobiva 5 dodatnih pitanja dnevno u odvojenom, ne-natjecateljskom bonus modu.</span></div><div><b>03</b><span>Bonus rezultat vidi samo igrač; nema dodatnih bodova, mjesta na glavnoj ljestvici ni utjecaja na nagrade.</span></div></div>
+          <div class="prize-foot"><span>Mjesečna cijena: 1,99 €</span><span class="pill">USKORO</span></div>
+        </div>\n\n        <div class="section-head"><div><span class="eyebrow">14-DNEVNI POREDAK</span><h2>Najbolji u ovom natjecanju</h2></div><button class="btn btn-secondary btn-small" onclick="showView('ranking')">Cijela ljestvica →</button></div>
         <div class="card leader-preview" id="home-leaders"></div>
         <div class="section-head"><div><span class="eyebrow">NAGRADNA IGRA</span><h2>Nagrade svakih 14 dana</h2></div><span class="pill">🎁 POKLON BONOVI</span></div>
         <div class="card prize-card">
@@ -434,7 +439,7 @@
     }
     function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     async function refreshRanking(){
-      const {data,error}=await db.rpc("get_monthly_leaderboard");if(error)throw error;renderLeaders("home-leaders",data||[]);renderLeaders("ranking-list",data||[]);
+      const {data,error}=await db.rpc("get_fortnight_leaderboard");if(error)throw error;renderLeaders("home-leaders",data||[]);renderLeaders("ranking-list",data||[]);
     }
     async function refreshHome(){
       if(!currentUser)return;
