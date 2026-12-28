@@ -442,7 +442,7 @@
         $("streak-count").textContent=streak;$("streak-title").textContent=streak?`${streak} ${streak===1?"dan u nizu":"dana u nizu"}`:"Započni svoj niz!";
         $("streak-copy").textContent=today?"Današnji ulov je spremljen. Vrati se sutra i nastavi niz!":"Odigraj današnji izazov i vrati se sutra po novi ulov.";
         $("monthly-copy").textContent="Službeni rezultati ovog mjeseca zbrajaju se automatski.";
-        const labels=["PO","UT","SR","ČE","PE","SU","NE"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join("");
+        const labels=["PO","UT","SR","ČE","PE","SU","NE"],day=(new Date().getDay()+6)%7;$("streak-days").innerHTML=labels.map((x,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(day-i));const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).format(dt);return `<span class="streak-day ${daySet.has(k)?"done":""}">${daySet.has(k)?"✓":x}</span>`}).join(" ");
       }catch(e){console.error(e);toast("Nije moguće učitati ljestvicu ili profil.");}
     }
     async function startQuiz(){
