@@ -23,9 +23,9 @@
 </section>
 </div>
 </main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
-const URL="https://ztcsneuiyuxhgknabcmv.supabase.co";const KEY="sb_publishable_iimVOQtbPSqKiMh54p0YAg_zRFldAkD";const db=window.supabase.createClient(URL,KEY);const $=id=>document.getElementById(id);
+const URL="https://ztcsneuiyuxhgknabcmv.supabase.co";const KEY="sb_publishable_iimVOQtbPSqKiMh54p0YAg_zRFldAkD";let db;const $=id=>document.getElementById(id);
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("Ne mogu učitati Supabase biblioteku."));document.head.appendChild(s);});}
 function dateCroatia(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=x.value});return `${o.year}-${o.month}-${o.day}`}
 function addDays(date,n){const d=new Date(date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -36,5 +36,19 @@ async function createGame(){const btn=$("create-game"),status=$("create-status")
 const date=$("game-date").value,title=$("game-title").value.trim();if(!date)throw new Error("Odaberi datum kviza.");status.textContent="Spremam nacrt…";const {data,error}=await db.rpc("admin_create_daily_game",{p_game_date:date,p_title:title,p_questions:questions});if(error)throw error;status.textContent=`Nacrt je spremljen (ID ${data.game_id}).`;$('game-title').value="Dnevni Kvizolov";document.querySelectorAll('#question-grid input').forEach(x=>{if(x.id.endsWith('-category'))x.value='OPĆE ZNANJE';else x.value=''});await loadGames();}
 catch(e){status.textContent=e.message||"Došlo je do pogreške.";}finally{btn.disabled=false}}
 async function init(){buildQuestionForm();$('game-date').value=addDays(dateCroatia(),1);$('refresh-games').addEventListener('click',()=>loadGames().catch(e=>alert(e.message)));$('create-game').addEventListener('click',createGame);try{const {data:{session}}=await db.auth.getSession();if(!session){$('loading').classList.add('hidden');$('locked').classList.remove('hidden');$('locked-copy').textContent='Prijavi se na glavnoj stranici pa ponovno otvori administraciju.';return;}const {data,error}=await db.rpc('admin_is_admin');if(error)throw error;$('loading').classList.add('hidden');if(!data){$('locked').classList.remove('hidden');return;}$('admin-app').classList.remove('hidden');await loadGames();}catch(e){$('loading').textContent=e.message||'Ne mogu provjeriti administratorske ovlasti.'}}
-init();
+async function bootAdmin(){
+  try{
+    if(!window.supabase?.createClient){
+      try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0");}
+      catch(_){await loadScript("https://unpkg.com/@supabase/supabase-js@2.121.0/dist/umd/supabase.js");}
+    }
+    if(!window.supabase?.createClient)throw new Error("Supabase biblioteka nije dostupna. Osvježi stranicu ili pokušaj ponovno.");
+    db=window.supabase.createClient(URL,KEY);
+    await init();
+  }catch(e){
+    $("loading").textContent=e?.message||"Administracija se nije uspjela pokrenuti.";
+    console.error("Kvizolov admin boot:",e);
+  }
+}
+bootAdmin();
 </script></body></html>
