@@ -308,6 +308,20 @@
           <div class="input-row"><input id="friend-name" type="text" placeholder="Ime prijatelja (nije obavezno)" aria-label="Ime prijatelja"><button class="btn btn-primary" onclick="copyInvite()">KOPIRAJ POZIV</button></div>
           <p class="notice">Ovo je zasad pozivnica za dijeljenje. Sustav prijatelja i direktnih izazova još je u izradi.</p>
         </div>
+
+      </section>
+      <section id="plus" class="view">
+        <span class="eyebrow">POSEBNO ČLANSTVO</span><h2>Kvizolov PLUS ⭐</h2>
+        <p class="muted">10 težih pitanja dnevno, zasebna tjedna ljestvica, privatni dvoboji i značke. PLUS rezultati ne ulaze u glavno natjecanje.</p>
+        <div class="card prize-card"><div class="prize-top"><div><span class="prize-kicker">PLUS STATUS</span><h3 id="plus-status-title">Provjeravam članstvo…</h3><p class="muted" id="plus-status-copy">Učitavam tvoj PLUS profil.</p></div><div class="prize-art">⭐</div></div><div class="hero-actions"><button class="btn btn-primary" id="plus-start" onclick="startPlusQuiz()" disabled>⚡ ZAPOČNI PLUS KVIZ</button><button class="btn btn-secondary" onclick="loadPlusHub()">OSVJEŽI</button></div><p class="notice" id="plus-notice">PLUS naplata još nije uključena.</p></div>
+        <div id="plus-play-area" class="quiz-wrap" style="display:none"><div class="quiz-top"><span class="pill">⭐ PLUS IZAZOV</span><span class="pill">PITANJE <b id="plus-question-number">1 / 10</b></span></div><div class="progress"><span id="plus-progress-bar"></span></div><div class="question-card"><div class="quiz-top"><span class="eyebrow">PLUS · TEŠKO</span><span class="timer">◷ <span id="plus-timer">10</span>s</span></div><h2 id="plus-question-text">Učitavanje…</h2><div class="answers" id="plus-answers"></div><div id="plus-feedback" aria-live="polite"></div><div class="quiz-footer"><span>⭐ PLUS bodovi</span><span>OSVOJENO: <b id="plus-live-score">0</b></span></div></div></div>
+        <div class="card result-card" id="plus-result" style="display:none;margin-top:16px"><div class="result-icon">⭐</div><span class="eyebrow">PLUS IZAZOV ZAVRŠEN</span><div class="big-score" id="plus-final-score">0</div><div class="muted" id="plus-result-copy">Rezultat PLUS izazova</div><button class="btn btn-secondary" style="margin-top:14px" onclick="loadPlusHub()">NAZAD NA PLUS</button></div>
+        <div class="section-head"><div><span class="eyebrow">TJEDNO NATJECANJE</span><h2>PLUS ljestvica</h2></div></div><div class="card ranking-list" id="plus-leaderboard"><p class="muted">Prijavi se i aktiviraj PLUS članstvo za pristup ljestvici.</p></div>
+        <div class="section-head"><div><span class="eyebrow">POSTIGNUĆA</span><h2>Tvoje značke</h2></div></div><div class="card ranking-list" id="plus-badges"><p class="muted">Učitavam značke…</p></div>
+        <div class="section-head"><div><span class="eyebrow">IGRAJ S PRIJATELJEM</span><h2>Privatni dvoboj</h2></div></div>
+        <div class="card friend-panel"><p class="muted">PLUS član može otvoriti dvoboj. Prijatelj se može pridružiti pozivnim kodom; oboje odgovarate na istih 10 pitanja.</p><label class="field">Naziv dvoboja<input id="friend-challenge-title" maxlength="60" placeholder="Npr. Tko je bolji kvizaš?"></label><button class="btn btn-primary" style="margin-top:12px" onclick="createFriendChallenge()">⚔️ STVORI DVOBoj</button><div class="input-row"><input id="friend-join-code" maxlength="8" placeholder="POZIVNI KOD"><button class="btn btn-secondary" onclick="joinFriendChallenge()">PRIDRUŽI SE</button></div><p class="notice" id="friend-challenge-notice">Dvoboji traju do 48 sati i imaju najviše dva igrača.</p>
+        <div id="friend-challenge-active" style="display:none;margin-top:14px"><div class="pill">KOD: <b id="friend-active-code"></b></div><p class="muted" id="friend-active-status"></p><button class="btn btn-secondary" onclick="startFriendChallenge()">▶ IGRAJ DVOBoj</button><div id="friend-play-area" style="display:none;margin-top:16px"><div class="quiz-top"><span class="pill">⚔️ DVOBoj</span><span class="pill">PITANJE <b id="friend-question-number">1 / 10</b></span></div><div class="progress"><span id="friend-progress-bar"></span></div><div class="question-card"><div class="quiz-top"><span class="eyebrow">PRIJATELJSKI IZAZOV</span><span class="timer">◷ <span id="friend-timer">10</span>s</span></div><h2 id="friend-question-text">Učitavanje…</h2><div class="answers" id="friend-answers"></div><div id="friend-feedback"></div></div></div><div id="friend-results" class="notice"></div></div>
+        </div>
       </section>
     </main>
     <footer>KVIZOLOV · SLUŽBENI REZULTATI SPREMAJU SE NA SERVER · NAGRADE SE OBJAVLJUJU UZ SLUŽBENA PRAVILA</footer>
@@ -333,6 +347,7 @@
     <button class="nav-btn active" data-view="home" onclick="showView('home')"><span class="nav-icon">⌂</span>POČETNA</button>
     <button class="nav-btn" data-view="quiz" onclick="startQuiz()"><span class="nav-icon">⚡</span>IGRAJ</button>
     <button class="nav-btn" data-view="ranking" onclick="showView('ranking')"><span class="nav-icon">🏆</span>RANG</button>
+    <button class="nav-btn" data-view="plus" onclick="openPlus()"><span class="nav-icon">⭐</span>PLUS</button>
     <button class="nav-btn" data-view="friends" onclick="showView('friends')"><span class="nav-icon">♧</span>EKIPA</button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -350,6 +365,8 @@
     let attemptId = null, position = 1, totalScore = 0, correctCount = 0;
     let question = null, shuffledOptions = [], answerBusy = false, timerInterval = null, timeoutHandle = null;
     let authMode = "login", quizActive = false, questionDeadline = 0;
+    let plusAttemptId=null,plusPosition=1,plusScore=0,plusCorrect=0,plusQuestion=null,plusTimerInterval=null,plusTimeout=null,plusBusy=false,plusDeadline=0;
+    let friendChallengeId=null,friendPosition=1,friendQuestion=null,friendTimerInterval=null,friendTimeout=null,friendBusy=false,friendDeadline=0;
 
     function croatiaDate(){
       const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
