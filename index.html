@@ -292,7 +292,7 @@
       <section id="result" class="view">
         <div class="card result-card">
           <div class="result-icon">🏆</div><span class="eyebrow">IZAZOV ZAVRŠEN</span>
-          <h2>Bravo, igraču!</h2><p class="muted">Tvoj rezultat današnjeg izazova</p>
+          <h2 id="result-player-name">Bravo!</h2><p class="muted">Tvoj rezultat današnjeg izazova</p>
           <div class="big-score" id="final-score">0</div><div class="muted">BODOVA OD 1000</div>
           <div class="result-stats"><div class="stat"><strong id="correct-count">0/10</strong><span>TOČNIH ODGOVORA</span></div><div class="stat"><strong id="accuracy">0%</strong><span>USPJEŠNOST</span></div></div>
           <p class="muted" id="result-message">Svaka igra je nova prilika za bolji rezultat.</p>
@@ -569,6 +569,7 @@
       $(target).innerHTML=data.slice(0, target==="home-leaders"?3:100).map(p=>`<div class="leader-row"><span class="rank">${String(p.player_rank).padStart(2,"0")}</span><span class="leader-name">${escapeHtml(p.username||"Igrač")}</span><span class="leader-score">${Number(p.total_score||0).toLocaleString("hr-HR")} bod.</span><span class="medal">${p.player_rank===1?"🥇":""}</span></div>`).join("");
     }
     function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function updateResultPlayerName(){const name=currentProfile?.username||currentUser?.user_metadata?.username||currentUser?.email?.split("@")[0]||"igrač";$("result-player-name").textContent="Bravo, "+name+"!";}
     async function refreshRanking(){
       const {data,error}=await db.rpc("get_fortnight_leaderboard");if(error)throw error;renderLeaders("home-leaders",data||[]);renderLeaders("ranking-list",data||[]);
     }
@@ -601,7 +602,7 @@
         const {data:existing,error:readError}=await db.from("attempts").select("id,status,score,correct_answers").eq("user_id",currentUser.id).eq("game_date",croatiaDate()).maybeSingle();
         if(readError)throw readError;
         if(existing?.status==="completed"){
-          $("final-score").textContent=Number(existing.score).toLocaleString("hr-HR");$("correct-count").textContent=`${existing.correct_answers}/10`;$("accuracy").textContent=`${existing.correct_answers*10}%`;
+          updateResultPlayerName();$("final-score").textContent=Number(existing.score).toLocaleString("hr-HR");$("correct-count").textContent=`${existing.correct_answers}/10`;$("accuracy").textContent=`${existing.correct_answers*10}%`;
           $("result-message").textContent="Današnji službeni pokušaj je već iskorišten. Nova runda otključava se u ponoć.";
           const {data:lb}=await db.rpc("get_fortnight_leaderboard");const mine=(lb||[]).find(x=>x.username===currentProfile?.username);$("result-month-total").textContent=mine?Number(mine.total_score).toLocaleString("hr-HR"):"0";showView("result");return;
         }
@@ -668,7 +669,7 @@
       }
     }
     async function finishQuiz(data){
-      $("final-score").textContent=Number(data.score||totalScore).toLocaleString("hr-HR");$("correct-count").textContent=`${Number(data.correct_answers??correctCount)}/10`;$("accuracy").textContent=`${Number(data.correct_answers??correctCount)*10}%`;
+      updateResultPlayerName();$("final-score").textContent=Number(data.score||totalScore).toLocaleString("hr-HR");$("correct-count").textContent=`${Number(data.correct_answers??correctCount)}/10`;$("accuracy").textContent=`${Number(data.correct_answers??correctCount)*10}%`;
       const s=Number(data.score||totalScore);$("result-message").textContent=s>=800?"Fantastično! Imaš rezultat za pamćenje.":s>=500?"Dobar rezultat! Još malo vježbe i ideš na vrh.":"Dobar početak! Sutra te čeka nova prilika.";
       await refreshHome();$("result-month-total").textContent=$("monthly-points").textContent;showView("result");
     }
