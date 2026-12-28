@@ -293,10 +293,10 @@
         <div class="tabs"><button class="tab active" onclick="setRankingTab('month',this)">OVIH 14 DANA</button></div>
         <div class="card ranking-list" id="ranking-list"></div>
         <div class="card monthly-prize-panel">
-          <span class="prize-kicker">NAGRADA ZA OVIH 14 DANA</span><h3>🎁 Planirane nagrade za TOP 3</h3>
-          <p class="muted">Konačni poredak zaključava se nakon 14 dana.</p>
-          <div class="prize-details"><div><strong>🥇 Prvak</strong><span>Glavni bon</span></div><div><strong>🥈 Drugo mjesto</strong><span>Bon iznenađenja</span></div><div><strong>🥉 Treće mjesto</strong><span>Mala nagrada</span></div></div>
-          <p class="notice">Nagrade još nisu aktivne. Sponzori, vrijednosti bonova i službena pravila bit će objavljeni prije početka natjecanja.</p>
+          <span class="prize-kicker">NAGRADA ZA POBJEDNIKA</span><h3>🎁 Jedan prvak. Jedna nagrada.</h3>
+          <p class="muted">Nagradu osvaja isključivo igrač na prvom mjestu nakon završetka natjecanja.</p>
+          <div class="prize-details"><div><strong>🥇 1. mjesto</strong><span>Poklon sponzora</span></div></div>
+          <p class="notice">Nagrada još nije aktivna. Bit će objavljena tek kada osiguramo sponzora i potvrdimo službena pravila. Drugo i treće mjesto ne donose nagrade.</p>
         </div>
       </section>
 
@@ -437,7 +437,7 @@
     }
     function renderLeaders(target,data){
       if(!data?.length){$(target).innerHTML='<p class="muted">Još nema završenih rezultata ovog mjeseca. Budi prvi!</p>';return;}
-      $(target).innerHTML=data.slice(0, target==="home-leaders"?3:100).map(p=>`<div class="leader-row"><span class="rank">${String(p.player_rank).padStart(2,"0")}</span><span class="leader-name">${escapeHtml(p.username||"Igrač")}</span><span class="leader-score">${Number(p.total_score||0).toLocaleString("hr-HR")} bod.</span><span class="medal">${p.player_rank===1?"🥇":p.player_rank===2?"🥈":p.player_rank===3?"🥉":""}</span></div>`).join("");
+      $(target).innerHTML=data.slice(0, target==="home-leaders"?3:100).map(p=>`<div class="leader-row"><span class="rank">${String(p.player_rank).padStart(2,"0")}</span><span class="leader-name">${escapeHtml(p.username||"Igrač")}</span><span class="leader-score">${Number(p.total_score||0).toLocaleString("hr-HR")} bod.</span><span class="medal">${p.player_rank===1?"🥇":""}</span></div>`).join("");
     }
     function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     async function refreshRanking(){
