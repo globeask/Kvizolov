@@ -146,6 +146,15 @@
     input{min-width:0;flex:1;background:#0b1a29;border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);font:inherit}
     input:focus{outline:2px solid #00d9e866;border-color:var(--cyan)}
     .notice{font-size:.8rem;color:var(--muted);margin-top:12px;line-height:1.5}
+    .friend-result-banner{display:block;width:100%;margin:20px auto 8px;padding:clamp(22px,5vw,36px);text-align:center;border:1px solid #2b7187;border-radius:22px;background:radial-gradient(circle at 50% 0,#174b62 0,transparent 65%),linear-gradient(145deg,#142b40,#0b1b2b);box-shadow:0 18px 55px #0007;color:var(--text);font-size:1rem;line-height:1.55}
+    .friend-result-banner .result-icon{font-size:3.2rem;margin:0 0 8px}
+    .friend-result-banner h2{margin:8px 0 16px;color:var(--cyan)}
+    .friend-result-banner h3{font-size:1.45rem;color:var(--yellow);margin:8px 0}
+    .friend-result-banner p{margin:8px 0;color:#d9e8f4}
+    .friend-result-banner .eyebrow{justify-content:center}
+    .friend-waiting{border-color:#9b7838;background:radial-gradient(circle at 50% 0,#55401b 0,transparent 65%),linear-gradient(145deg,#2c291f,#101d2a)}
+    .friend-waiting h3{color:var(--yellow)}
+
     nav.bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#08121feF;backdrop-filter:blur(16px);border-top:1px solid #294157;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(12px,5vw,55px)}
     .nav-btn{border:0;background:transparent;color:#8095a9;display:grid;justify-items:center;gap:4px;min-width:55px;font-size:.68rem;font-weight:850;letter-spacing:.04em}
     .nav-btn .nav-icon{font-size:1.25rem}
@@ -372,6 +381,7 @@
     let authMode = "login", quizActive = false, questionDeadline = 0;
     let plusAttemptId=null,plusPosition=1,plusScore=0,plusCorrect=0,plusQuestion=null,plusTimerInterval=null,plusTimeout=null,plusBusy=false,plusDeadline=0;
     let friendChallengeId=null,friendPosition=1,friendQuestion=null,friendTimerInterval=null,friendTimeout=null,friendBusy=false,friendDeadline=0;
+    let friendWaitingForOpponent=false;
 
     function croatiaDate(){
       const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -441,8 +451,9 @@
     }
     async function refreshFriendChallenge(){
       if(!friendChallengeId)return;const r=await db.rpc("get_friend_challenge",{p_challenge_id:friendChallengeId});if(r.error)throw r.error;const d=r.data;
-      $("friend-active-code").textContent=d.invite_code;$("friend-active-status").textContent=d.status==="completed"?"Dvoboj je završen.":d.members.length<2?"Čekamo drugog igrača.":"Oba igrača su spremna — započnite svoj pokušaj.";
-      const members=d.members||[];const finished=members.length===2&&members.every(m=>m.completed);
+      const members=d.members||[];const mine=members.find(m=>m.is_me);const opponent=members.find(m=>!m.is_me);
+      $("friend-active-code").textContent=d.invite_code;$("friend-active-status").textContent=d.status==="completed"?"Dvoboj je završen.":members.length<2?"Čekamo drugog igrača.":"Oba igrača su spremna — započnite svoj pokušaj.";
+      const finished=members.length===2&&members.every(m=>m.completed);
       if(finished){
         const sorted=[...members].sort((a,b)=>Number(b.score||0)-Number(a.score||0)||Number(b.correct_answers||0)-Number(a.correct_answers||0)||Number(a.total_time_ms||0)-Number(b.total_time_ms||0));
         const tied=Number(sorted[0].score||0)===Number(sorted[1].score||0)&&Number(sorted[0].correct_answers||0)===Number(sorted[1].correct_answers||0)&&Number(sorted[0].total_time_ms||0)===Number(sorted[1].total_time_ms||0);
@@ -450,10 +461,17 @@
         $("friend-results").className="notice friend-result-banner";
         $("friend-results").innerHTML=tied?'<div class="result-icon">🤝</div><h3>NERIJEŠENO!</h3><p>Oba igrača imaju jednak rezultat.</p>': '<div class="result-icon">🏆</div><span class="eyebrow">POBJEDNIK DVOBOJA</span><h2>'+escapeHtml(winner.username)+'</h2><p><b>'+escapeHtml(winner.username)+': '+Number(winner.score||0)+' bod. · '+Number(winner.correct_answers||0)+'/10 točnih</b></p><p>'+escapeHtml(loser.username)+': '+Number(loser.score||0)+' bod. · '+Number(loser.correct_answers||0)+'/10 točnih</p><p><b>'+escapeHtml(loser.username)+', više sreće drugi put!</b></p>';
         $("friend-start-button").style.display="none";
+        friendWaitingForOpponent=false;
+      }else if(mine?.completed&&opponent&&!opponent.completed){
+        $("friend-results").className="notice friend-result-banner friend-waiting";
+        $("friend-results").innerHTML='<div class="result-icon">⏳</div><span class="eyebrow">TVOJ DVOBOJ JE ZAVRŠEN</span><h3>ČEKA SE PROTIVNIK</h3><p><b>'+escapeHtml(opponent.username)+'</b> još nije završio/la.</p><p>Rezultati će biti prikazani čim protivnik završi.</p>';
+        $("friend-start-button").style.display="none";
+        friendWaitingForOpponent=true;
       }else{
         $("friend-results").className="notice";
-        $("friend-results").innerHTML=members.map(m=>escapeHtml(m.username)+": "+(m.completed?Number(m.score||0)+" bod. · "+Number(m.correct_answers||0)+"/10 točnih":"nije završio")).join("<br>");
+        $("friend-results").textContent=members.length<2?"Čekamo da se drugi igrač pridruži.":"Oba igrača mogu započeti svoj pokušaj.";
         $("friend-start-button").style.display="inline-flex";
+        friendWaitingForOpponent=false;
       }
     }
     async function startFriendChallenge(){
@@ -540,7 +558,7 @@
         session=newSession;currentUser=newSession?.user||null;
         if(currentUser){setTimeout(()=>afterLogin().catch(e=>console.error(e)),0)}else{currentProfile=null;updateAccountUI();}
       });
-      renderEmptyRanking();updateMidnightCountdown();setInterval(updateMidnightCountdown,1000);
+      renderEmptyRanking();updateMidnightCountdown();setInterval(updateMidnightCountdown,1000);setInterval(()=>{if(friendChallengeId&&friendWaitingForOpponent)refreshFriendChallenge().catch(e=>console.error(e));},5000);
     }
     function renderEmptyRanking(){
       $("home-leaders").innerHTML='<p class="muted">Prijavi se i odigraj prvi službeni kviz da se pojaviš na ljestvici.</p>';
