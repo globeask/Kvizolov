@@ -11,7 +11,12 @@
 main{width:min(820px,calc(100% - 32px));margin:40px auto 80px}
 a{color:var(--cyan)}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1}h2{margin-top:30px;font-size:1.3rem}
 p,li{color:var(--muted)}.panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.back{display:inline-block;margin-bottom:24px}
+ .back{display:inline-block;margin-bottom:24px}
+.cookie-banner{position:fixed;z-index:120;left:12px;right:12px;bottom:16px;max-width:760px;margin:auto;padding:16px;background:#102338;border:1px solid #28617a;border-radius:16px;box-shadow:0 18px 60px #000b;display:none;gap:14px;align-items:center}
+.cookie-banner.show{display:flex}.cookie-banner p{margin:4px 0 0;color:#a9bacb;font-size:.88rem;line-height:1.5}.cookie-banner a{color:#00d9e8}.cookie-actions{display:flex;gap:8px;flex:none}
+.cookie-actions button{background:#00d9e8;color:#08121f;border:0;border-radius:9px;padding:11px 16px;font-weight:800;cursor:pointer}
+.cookie-settings{margin-top:14px;background:transparent;color:#fff;border:1px solid #a9bacb;border-radius:8px;padding:8px 12px;font-weight:700}
+@media(max-width:600px){.cookie-banner{flex-direction:column;align-items:stretch;bottom:12px}.cookie-actions button{width:100%}}
 </style>
 </head>
 <body><main>
@@ -38,4 +43,25 @@ p,li{color:var(--muted)}.panel{padding:22px;border:1px solid var(--line);border-
 <p><strong>Napomena:</strong> Ovo je tehnički opis trenutačne implementacije, a ne cjelovita Politika privatnosti niti pravno mišljenje.</p>
 </section>
 <p><a href="index.html">Povratak na Kvizolov</a></p>
-</main></body></html>
+</main>
+<section id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Obavijest o kolačićima">
+  <div style="flex:1"><strong>🍪 Kolačići i lokalna pohrana</strong><p>Kvizolov koristi nužnu lokalnu pohranu za prijavu i funkcije igre. Trenutačno ne koristimo analitičke ni marketinške kolačiće.</p></div>
+  <div class="cookie-actions"><button type="button" onclick="acceptCookieNotice()">U REDU</button></div>
+</section>
+<script>
+(function(){
+  const key="kvizolov_cookie_notice_v1";
+  const banner=document.getElementById("cookie-banner");
+  let seen=false;
+  try{seen=localStorage.getItem(key)==="seen"}catch(e){}
+  if(!seen) banner.classList.add("show");
+  window.acceptCookieNotice=function(){
+    try{localStorage.setItem(key,"seen")}catch(e){}
+    banner.classList.remove("show");
+  };
+  window.showCookieNotice=function(){
+    banner.classList.add("show");
+  };
+})();
+</script>
+</body></html>
