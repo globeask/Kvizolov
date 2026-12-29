@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08121f">
+<title>Obavijest o kolačićima — Kvizolov</title>
+<style>
+:root{color-scheme:dark;--bg:#08121f;--panel:#102338;--text:#f4f8fc;--muted:#a9bacb;--cyan:#00d9e8;--line:#294157}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+main{width:min(820px,calc(100% - 32px));margin:40px auto 80px}
+a{color:var(--cyan)}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1}h2{margin-top:30px;font-size:1.3rem}
+p,li{color:var(--muted)}.panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.back{display:inline-block;margin-bottom:24px}
+</style>
+</head>
+<body><main>
+<a class="back" href="index.html">← Natrag u Kvizolov</a>
+<h1>Obavijest o kolačićima i lokalnoj pohrani</h1>
+<p>Ova obavijest opisuje tehnologije koje trenutačna verzija Kvizolova koristi u pregledniku.</p>
+<section class="panel">
+<h2>1. Nužna lokalna pohrana</h2>
+<p>Kvizolov koristi lokalnu pohranu preglednika (localStorage) za nužne funkcije:</p>
+<ul>
+<li>Supabase pohranjuje sesiju prijavljenog korisnika kako bi prijava ostala aktivna između posjeta.</li>
+<li>Kvizolov pamti identifikator nedavnog privatnog dvoboja kako bi igrač mogao nastaviti pregled dvoboja.</li>
+<li>Kvizolov pamti da je prikazana ova obavijest o kolačićima kako se ne bi prikazivala pri svakom otvaranju stranice.</li>
+</ul>
+<p>To nisu klasični HTTP kolačići, nego podaci pohranjeni lokalno u pregledniku. Ako ih obrišeš, možda ćeš se morati ponovno prijaviti ili ponovno otvoriti dvoboj.</p>
+<h2>2. Analitički i marketinški kolačići</h2>
+<p>U trenutačnoj verziji Kvizolov ne postavlja analitičke ni marketinške kolačiće i ne koristi oglašivačke alate za praćenje ponašanja igrača.</p>
+<h2>3. Vanjske tehničke usluge</h2>
+<p>Aplikacija učitava programske biblioteke s CDN usluga (jsDelivr, a u administraciji i Unpkg) te koristi Supabase za autentifikaciju i rad baze podataka. Prilikom povezivanja ti pružatelji mogu zaprimiti tehničke podatke poput IP adrese i podataka preglednika. Pojedinosti o obradi osobnih podataka trebaju biti navedene u zasebnoj Politici privatnosti.</p>
+<h2>4. Upravljanje podacima</h2>
+<p>Lokalnu pohranu možeš obrisati u postavkama preglednika. Brisanjem podataka preglednika možeš biti odjavljen iz Kvizolova. Nužna lokalna pohrana potrebna je za osnovni rad prijave i pojedinih funkcija igre.</p>
+<h2>5. Promjene obavijesti</h2>
+<p>Ako Kvizolov uvede analitiku, oglašavanje ili druge tehnologije koje nisu nužne za rad usluge, ova će obavijest biti ažurirana, a odgovarajuće postavke privole prikazane prije njihova aktiviranja.</p>
+<p><strong>Napomena:</strong> Ovo je tehnički opis trenutačne implementacije, a ne cjelovita Politika privatnosti niti pravno mišljenje.</p>
+</section>
+<p><a href="index.html">Povratak na Kvizolov</a></p>
+</main></body></html>
