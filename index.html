@@ -162,6 +162,10 @@
     .toast{position:fixed;z-index:40;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8fbff;color:#09202a;padding:11px 16px;border-radius:12px;font-weight:800;box-shadow:var(--shadow);transition:.25s;max-width:calc(100% - 30px);text-align:center}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     footer{color:#688096;text-align:center;font-size:.75rem;padding:25px 0 8px}
+    .cookie-notice{position:fixed;z-index:120;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;padding:18px;background:#102338;border:1px solid #28617a;border-radius:16px;box-shadow:0 18px 60px #000b;display:none;gap:14px;align-items:center}
+    .cookie-notice.show{display:flex}.cookie-notice p{margin:5px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}.cookie-notice-actions{display:flex;gap:8px;flex:none;flex-wrap:wrap}.cookie-notice a{color:var(--cyan)}
+    @media(max-width:650px){.cookie-notice{left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));align-items:stretch;flex-direction:column;padding:15px}.cookie-notice-actions{display:grid;grid-template-columns:1fr}.cookie-notice-actions .btn{width:100%}}
+
     @media(max-width:760px){
       .hero{grid-template-columns:1fr;gap:16px}.hero-copy{padding:10px 0 0}.hero-art{min-height:260px;order:-1}
       .brain{width:230px}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}
@@ -338,9 +342,14 @@
         </div>
       </section>
     </main>
-    <footer>KVIZOLOV · SLUŽBENI REZULTATI SPREMAJU SE NA SERVER · NAGRADE SE OBJAVLJUJU UZ SLUŽBENA PRAVILA</footer>
+    <footer>KVIZOLOV · SLUŽBENI REZULTATI SPREMAJU SE NA SERVER · NAGRADE SE OBJAVLJUJU UZ SLUŽBENA PRAVILA<br><a href="kolacici.html">Obavijest o kolačićima</a> · <button type="button" class="btn btn-secondary btn-small" style="margin-top:8px" onclick="showCookieNotice(true)">Postavke kolačića</button></footer>
   </div>
 
+
+  <section id="cookie-notice" class="cookie-notice" role="dialog" aria-live="polite" aria-label="Obavijest o kolačićima">
+    <div style="flex:1"><strong>🍪 Kolačići i lokalna pohrana</strong><p>Kvizolov trenutačno koristi samo nužnu lokalnu pohranu za prijavu i funkcije igre. Ne koristimo analitičke ni marketinške kolačiće. <a href="kolacici.html">Saznaj više</a>.</p></div>
+    <div class="cookie-notice-actions"><button type="button" class="btn btn-primary btn-small" onclick="dismissCookieNotice()">U REDU</button></div>
+  </section>
   <div id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title" style="display:none;position:fixed;inset:0;z-index:100;background:#030a12dd;backdrop-filter:blur(12px);padding:18px;align-items:center;justify-content:center;overflow:auto">
     <div class="card" style="width:min(460px,100%);padding:26px;background:#102338;border-color:#28617a;box-shadow:0 25px 90px #000b">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">KVIZOLOV RAČUN</span><button class="btn btn-secondary btn-small" onclick="closeAuth()" aria-label="Zatvori">✕</button></div>
@@ -499,6 +508,17 @@
       $("auth-overlay").style.display="flex";
     }
     function closeAuth(){$("auth-overlay").style.display="none"}
+
+    const COOKIE_NOTICE_KEY="kvizolov_cookie_notice_v1";
+    function showCookieNotice(force=false){
+      const el=$("cookie-notice");if(!el)return;
+      let seen=false;try{seen=localStorage.getItem(COOKIE_NOTICE_KEY)==="seen"}catch(_){seen=false}
+      el.classList.toggle("show",force||!seen);
+    }
+    function dismissCookieNotice(){
+      try{localStorage.setItem(COOKIE_NOTICE_KEY,"seen")}catch(_){/* storage may be disabled; show notice next visit */}
+      $("cookie-notice")?.classList.remove("show");
+    }
     function setAuthMode(mode){
       authMode=mode;const reg=mode==="register";
       $("auth-title").textContent=reg?"Otvori svoj Kvizolov račun":"Prijavi se i ulovi bodove";
@@ -684,8 +704,9 @@
       for(let i=0;i<42;i++){const mid=Math.floor((lo+hi)/2);if(keyAt(mid)===key)lo=mid+1;else hi=mid;}
       const ms=Math.max(0,hi-now.getTime()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);$("midnight-countdown").textContent=[h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
     }
-    window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
+    window.showCookieNotice=showCookieNotice;window.dismissCookieNotice=dismissCookieNotice;window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
     window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.returnToPlus=returnToPlus;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.copyFriendCode=copyFriendCode;window.createFriendChallenge=createFriendChallenge;window.joinFriendChallenge=joinFriendChallenge;window.startFriendChallenge=startFriendChallenge;window.chooseFriendAnswer=chooseFriendAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
+    showCookieNotice();
     init();
   </script>
 </body>
