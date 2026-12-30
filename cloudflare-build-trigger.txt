@@ -1,1 +1,2 @@
 Build trigger for Cloudflare Workers deployment.
+Deployment refresh: 2026-12-30.
