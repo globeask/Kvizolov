@@ -166,7 +166,8 @@
     footer nav a:visited{color:#fff!important}
     footer nav a:hover,footer nav a:focus-visible{text-decoration:underline;color:var(--cyan)!important}
     @media(max-width:650px){footer{padding-bottom:115px}footer nav{flex-direction:column;align-items:center;gap:8px!important;margin-top:14px!important}footer nav a{display:block;padding:2px 8px}}
-    .auth-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}.auth-card-header{position:sticky;top:-1px;z-index:2;background:#102338;padding:2px 0 8px}
+    .auth-card{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.auth-card-header{position:sticky;top:0;z-index:3;background:#102338;padding:6px 0 10px;margin-top:-1px}
+    @media(max-height:500px){#auth-overlay{align-items:flex-start!important;padding:8px!important}.auth-card{padding:16px!important}.auth-card h2{margin-top:8px!important;font-size:1.35rem}.auth-card>p{margin-bottom:10px}}
     .cookie-notice{position:fixed;z-index:120;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;padding:18px;background:#102338;border:1px solid #28617a;border-radius:16px;box-shadow:0 18px 60px #000b;display:none;gap:14px;align-items:center}
     .cookie-notice.show{display:flex}.cookie-notice p{margin:5px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}.cookie-notice-actions{display:flex;gap:8px;flex:none;flex-wrap:wrap}.cookie-notice a{color:var(--cyan)}
     @media(max-width:650px){.cookie-notice{left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));align-items:stretch;flex-direction:column;padding:15px}.cookie-notice-actions{display:grid;grid-template-columns:1fr}.cookie-notice-actions .btn{width:100%}}
@@ -269,7 +270,7 @@
         <div class="card prize-card">
           <div class="prize-top"><div><span class="prize-kicker">PLAN NAGRADA · JOŠ NIJE AKTIVNO</span><h3>Samo prvo mjesto osvaja poklon</h3><p class="muted">Svaki tjedan planiramo dodijeliti jedan poklon koji osigurava partnerska tvrtka. Pobjednik se određuje prema ukupnom broju bodova u tjednu. Kod izjednačenja prednost imaju veći broj točnih odgovora, zatim kraće ukupno vrijeme odgovaranja. Nagrada će biti aktivirana tek kada sponzor i uvjeti budu potvrđeni.</p></div><div class="prize-art" aria-hidden="true">🎁</div></div>
           <div class="prize-details"><div><strong>🥇 1. mjesto</strong><span>Jedini dobitnik tjednog poklona</span></div></div>
-          <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju od ponedjeljka do nedjelje i spremaju na server.</span></div><div><b>03</b><span>Natjecanje završava svake nedjelje u 23:59 po hrvatskom vremenu; kod izjednačenja prednost ima veći broj točnih odgovora, zatim brže ukupno vrijeme.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
+          <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju od ponedjeljka do nedjelje i spremaju na server.</span></div><div><b>03</b><span>Ako dva igrača imaju isti ukupan broj bodova, prednost ima igrač s više točnih odgovora; ako je i to jednako, odlučuje kraće ukupno vrijeme odgovaranja. Natjecanje završava u nedjelju u 23:59 po hrvatskom vremenu.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
           <div class="prize-foot"><span>🏆 Poredak se vodi od ponedjeljka do nedjelje.</span><span class="pill">PLAN · NIJE AKTIVNO</span></div>
         </div>
       </section>
@@ -349,11 +350,11 @@
     </main>
     <footer>KVIZOLOV · 10 SEKUNDI. 1 ULOV.<br>
       <nav aria-label="Pravne informacije" style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:12px auto;max-width:760px">
-        <a href="uvjeti-koristenja.html">Uvjeti korištenja</a>
-        <a href="politika-privatnosti.html">Politika privatnosti</a>
-        <a href="kolacici.html">Politika kolačića</a>
-        <a href="pravila-natjecanja.html">Pravila natjecanja i nagrada</a>
-        <a href="kontakt.html">Kontakt i podaci o operatoru</a>
+        <a href="uvjeti-koristenja.html" onclick="rememberAppStateForLegalPage()">Uvjeti korištenja</a>
+        <a href="politika-privatnosti.html" onclick="rememberAppStateForLegalPage()">Politika privatnosti</a>
+        <a href="kolacici.html" onclick="rememberAppStateForLegalPage()">Politika kolačića</a>
+        <a href="pravila-natjecanja.html" onclick="rememberAppStateForLegalPage()">Pravila natjecanja i nagrada</a>
+        <a href="kontakt.html" onclick="rememberAppStateForLegalPage()">Kontakt i podaci o operatoru</a>
       </nav>
       <button type="button" class="btn btn-secondary btn-small" style="margin-top:4px" onclick="showCookieNotice(true)">Postavke kolačića</button>
     </footer>
@@ -419,6 +420,9 @@
     }
     function addDaysIso(date,days){const d=new Date(date+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
     function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),3000)}
+    function rememberAppStateForLegalPage(){
+      try{const active=document.querySelector(".view.active");if(active&&["home","ranking","plus","friends"].includes(active.id))sessionStorage.setItem("kvizolov_last_view",active.id);sessionStorage.setItem("kvizolov_auth_dismissed","1");}catch(_){}
+    }
     function showView(name){
       document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
       document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
@@ -721,7 +725,7 @@
       for(let i=0;i<42;i++){const mid=Math.floor((lo+hi)/2);if(keyAt(mid)===key)lo=mid+1;else hi=mid;}
       const ms=Math.max(0,hi-now.getTime()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);$("midnight-countdown").textContent=[h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
     }
-    window.showCookieNotice=showCookieNotice;window.dismissCookieNotice=dismissCookieNotice;window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
+    window.showCookieNotice=showCookieNotice;window.dismissCookieNotice=dismissCookieNotice;window.rememberAppStateForLegalPage=rememberAppStateForLegalPage;window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
     window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.returnToPlus=returnToPlus;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.copyFriendCode=copyFriendCode;window.createFriendChallenge=createFriendChallenge;window.joinFriendChallenge=joinFriendChallenge;window.startFriendChallenge=startFriendChallenge;window.chooseFriendAnswer=chooseFriendAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
     showCookieNotice();
     init();
