@@ -422,6 +422,7 @@
     function showView(name){
       document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
       document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+      if(["home","ranking","plus","friends"].includes(name)){try{sessionStorage.setItem("kvizolov_last_view",name)}catch(_){}}
       window.scrollTo({top:0,behavior:"smooth"});
     }
 
@@ -522,7 +523,7 @@
       else {setAuthMode("login");}
       $("auth-overlay").style.display="flex";
     }
-    function closeAuth(){$("auth-overlay").style.display="none"}
+    function closeAuth(){$("auth-overlay").style.display="none";try{sessionStorage.setItem("kvizolov_auth_dismissed","1")}catch(_){}}
 
     const COOKIE_NOTICE_KEY="kvizolov_cookie_notice_v1";
     function showCookieNotice(force=false){
@@ -588,16 +589,16 @@
     async function init(){
       const {data:{session:existing}}=await db.auth.getSession();session=existing;currentUser=existing?.user||null;
       if(currentUser){try{await afterLogin();}catch(e){toast(e.message||"Greška pri učitavanju računa.")}}
-      else{setAuthMode("login");$("auth-overlay").style.display="flex";updateAccountUI();}
+      else{setAuthMode("login");let dismissed=false;try{dismissed=sessionStorage.getItem("kvizolov_auth_dismissed")==="1"}catch(_){}if(!dismissed)$("auth-overlay").style.display="flex";updateAccountUI();}
       db.auth.onAuthStateChange((_event,newSession)=>{
         session=newSession;currentUser=newSession?.user||null;
         if(currentUser){setTimeout(()=>afterLogin().catch(e=>console.error(e)),0)}else{currentProfile=null;updateAccountUI();}
       });
-      renderEmptyRanking();updateMidnightCountdown();setInterval(updateMidnightCountdown,1000);setInterval(()=>{if(friendChallengeId&&friendWaitingForOpponent)refreshFriendChallenge().catch(e=>console.error(e));},5000);
+      let lastView="home";try{const saved=sessionStorage.getItem("kvizolov_last_view");if(["home","ranking","plus","friends"].includes(saved))lastView=saved}catch(_){}showView(lastView);renderEmptyRanking();updateMidnightCountdown();setInterval(updateMidnightCountdown,1000);setInterval(()=>{if(friendChallengeId&&friendWaitingForOpponent)refreshFriendChallenge().catch(e=>console.error(e));},5000);
     }
     function renderEmptyRanking(){
       $("home-leaders").innerHTML='<p class="muted">Prijavi se i odigraj prvi službeni kviz da se pojaviš na ljestvici.</p>';
-      $("ranking-list").innerHTML='<p class="muted">Ljestvica će se popuniti nakon prvih završenih pokušaja.</p>';
+      $("ranking-list").innerHTML='<p class="muted">Prijavi se za pregled tjedne ljestvice.</p>';
     }
     function renderLeaders(target,data){
       if(!data?.length){$(target).innerHTML='<p class="muted">Još nema završenih rezultata ovog tjedna. Budi prvi!</p>';return;}
