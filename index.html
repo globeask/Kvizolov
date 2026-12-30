@@ -181,6 +181,39 @@
     }
     @media(max-width:420px){.shell{width:min(100% - 22px,1120px)}.brand-name{font-size:1rem}.hero-art{min-height:225px}.stats .stat span{font-size:.72rem}.btn{width:100%}.hero-actions{display:grid}.quiz-footer{gap:10px;align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    /* Conversion-focused home refresh */
+    .hero{gap:34px;margin-bottom:24px}
+    .hero-copy{padding:30px 0}
+    .hero-copy h1{max-width:680px;font-size:clamp(2.8rem,7vw,5.5rem);line-height:.96}
+    .hero-copy>p{font-size:1.08rem;max-width:560px;color:#c4d5e4}
+    .hero-copy .eyebrow{padding:8px 12px;border:1px solid #00d9e844;border-radius:999px;background:#00d9e812}
+    .hero-copy .eyebrow:before{display:none}
+    .hero-benefits{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0;padding:0;list-style:none}
+    .hero-benefits li{font-size:.78rem;font-weight:800;color:#d9eaf6;background:#142b40;border:1px solid #31516a;border-radius:999px;padding:8px 11px}
+    .hero-benefits li span{color:var(--green);margin-right:5px}
+    .hero-actions{margin-top:24px}
+    .hero-actions .btn{min-height:54px;padding:15px 22px}
+    .hero-actions .btn-primary{background:linear-gradient(110deg,#ffcf62,#ff9f43);color:#241505;box-shadow:0 12px 32px #ffae432e}
+    .hero-actions .btn-primary:hover{box-shadow:0 14px 36px #ffae4350}
+    .hero-art{min-height:370px;border:1px solid #397d91;background:radial-gradient(circle at 50% 45%,#23627a 0,#12374f 48%,#0b1b2c 82%);box-shadow:0 24px 70px #0008,0 0 55px #00d9e814}
+    .hero-art:before,.hero-art:after{border-color:#5ceaff30}
+    .hero-art .brain{width:min(82%,330px)}
+    .hero-sticker{position:absolute;z-index:4;right:18px;bottom:18px;padding:11px 14px;border-radius:14px;background:#071725eF;border:1px solid #ffc85788;color:#ffe09a;font-size:.75rem;font-weight:950;letter-spacing:.06em;box-shadow:0 8px 24px #0006}
+    .stats{margin:18px 0 28px}
+    .stats .stat{background:linear-gradient(145deg,#17344a,#102337);border-color:#31536a}
+    .stats .stat strong{color:#ffd16b}
+    .daily-countdown{border-color:#3a7184}
+    @media(max-width:760px){
+      .hero{gap:12px}
+      .hero-copy{padding:8px 0 0}
+      .hero-art{min-height:245px}
+      .hero-art .brain{width:220px}
+      .hero-copy>p{font-size:1rem}
+      .hero-benefits{gap:7px}
+      .hero-benefits li{font-size:.72rem;padding:7px 9px}
+    }
+
   </style>
 </head>
 <body>
@@ -199,11 +232,16 @@
       <section id="home" class="view active">
         <div class="hero">
           <div class="hero-copy">
-            <span class="eyebrow">DNEVNI IZAZOV · NOVA RUNDA</span>
-            <h1>10 sekundi.<br><span class="gradient-text">1 ulov.</span></h1>
-            <p class="muted">Svi igraju istih 10 pitanja. Deset sekundi za svaki odgovor. Jedan službeni pokušaj dnevno — novi izazov otključava se u ponoć.</p>
+            <span class="eyebrow">🧠 BESPLATNA KVIZ IGRA · SVAKI DAN NOVI IZAZOV</span>
+            <h1>Koliko dobro<br>poznaješ <span class="gradient-text">svijet?</span></h1>
+            <p class="muted">Imaš 10 sekundi za svaki odgovor. Osvoji bodove, popni se na tjednu ljestvicu i pokaži ekipi koliko znaš. Tvoj sljedeći ulov čeka!</p>
+            <ul class="hero-benefits">
+              <li><span>✓</span> Besplatno igranje</li>
+              <li><span>✓</span> 10 brzih pitanja</li>
+              <li><span>✓</span> Tjedno natjecanje</li>
+            </ul>
             <div class="hero-actions">
-              <button class="btn btn-primary" onclick="startQuiz()">▶ ZAPOČNI KVIZ</button>
+              <button class="btn btn-primary" onclick="startQuiz()">⚡ ZAIGRAJ BESPLATNO</button>
               <button class="btn btn-secondary" onclick="showView('ranking')">🏆 POGLEDAJ LJESTVICU</button>
             </div>
           </div>
@@ -222,6 +260,7 @@
               <path d="m238 22-30 52h26l-18 48 61-70h-34l18-30Z" fill="#ffc857" stroke="#fff0a8" stroke-width="5" stroke-linejoin="round"/>
               <path d="M93 223c-16 15-23 30-20 41m151-41c16 15 23 30 20 41" fill="none" stroke="#00d9e8" stroke-width="9" stroke-linecap="round"/>
             </svg>
+            <div class="hero-sticker">🎯 10 PITANJA · 1 DNEVNI ULOV</div>
           </div>
         </div>
 
