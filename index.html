@@ -166,6 +166,7 @@
     footer nav a:visited{color:#fff!important}
     footer nav a:hover,footer nav a:focus-visible{text-decoration:underline;color:var(--cyan)!important}
     @media(max-width:650px){footer{padding-bottom:115px}footer nav{flex-direction:column;align-items:center;gap:8px!important;margin-top:14px!important}footer nav a{display:block;padding:2px 8px}}
+    .auth-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}.auth-card-header{position:sticky;top:-1px;z-index:2;background:#102338;padding:2px 0 8px}
     .cookie-notice{position:fixed;z-index:120;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;padding:18px;background:#102338;border:1px solid #28617a;border-radius:16px;box-shadow:0 18px 60px #000b;display:none;gap:14px;align-items:center}
     .cookie-notice.show{display:flex}.cookie-notice p{margin:5px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}.cookie-notice-actions{display:flex;gap:8px;flex:none;flex-wrap:wrap}.cookie-notice a{color:var(--cyan)}
     @media(max-width:650px){.cookie-notice{left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));align-items:stretch;flex-direction:column;padding:15px}.cookie-notice-actions{display:grid;grid-template-columns:1fr}.cookie-notice-actions .btn{width:100%}}
@@ -266,7 +267,7 @@
         <div class="card leader-preview" id="home-leaders"></div>
         <div class="section-head"><div><span class="eyebrow">TJEDNA NAGRADA</span><h2>Jedan tjedan. Jedan pobjednik.</h2></div><span class="pill">🎁 SPONZORSKI POKLON</span></div>
         <div class="card prize-card">
-          <div class="prize-top"><div><span class="prize-kicker">PLAN NAGRADA · JOŠ NIJE AKTIVNO</span><h3>Samo prvo mjesto osvaja poklon</h3><p class="muted">Svaki tjedan planiramo dodijeliti jedan poklon koji osigurava partnerska tvrtka. Pobjednik se određuje prema broju točnih odgovora u tjednu, a kod izjednačenja odlučuje ukupno vrijeme odgovaranja. Nagrada će biti aktivirana tek kada sponzor i uvjeti budu potvrđeni.</p></div><div class="prize-art" aria-hidden="true">🎁</div></div>
+          <div class="prize-top"><div><span class="prize-kicker">PLAN NAGRADA · JOŠ NIJE AKTIVNO</span><h3>Samo prvo mjesto osvaja poklon</h3><p class="muted">Svaki tjedan planiramo dodijeliti jedan poklon koji osigurava partnerska tvrtka. Pobjednik se određuje prema ukupnom broju bodova u tjednu. Kod izjednačenja prednost imaju veći broj točnih odgovora, zatim kraće ukupno vrijeme odgovaranja. Nagrada će biti aktivirana tek kada sponzor i uvjeti budu potvrđeni.</p></div><div class="prize-art" aria-hidden="true">🎁</div></div>
           <div class="prize-details"><div><strong>🥇 1. mjesto</strong><span>Jedini dobitnik tjednog poklona</span></div></div>
           <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju od ponedjeljka do nedjelje i spremaju na server.</span></div><div><b>03</b><span>Natjecanje završava svake nedjelje u 23:59 po hrvatskom vremenu; kod izjednačenja prednost ima veći broj točnih odgovora, zatim brže ukupno vrijeme.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
           <div class="prize-foot"><span>🏆 Poredak se vodi od ponedjeljka do nedjelje.</span><span class="pill">PLAN · NIJE AKTIVNO</span></div>
@@ -311,7 +312,7 @@
 
       <section id="ranking" class="view">
         <span class="eyebrow">NATJECANJE</span><h2>Tjedan je tvoj teren</h2><p class="muted">Svaki službeni dnevni rezultat zbraja se u tjedni poredak. Ljestvica prikazuje službene rezultate prijavljenih igrača.</p>
-        <div class="tabs"><button class="tab active" onclick="setRankingTab('month',this)">OVIH 14 DANA</button></div>
+        <div class="tabs"><button class="tab active" onclick="setRankingTab('week',this)">OVAJ TJEDAN</button></div>
         <div class="card ranking-list" id="ranking-list"></div>
         <div class="card monthly-prize-panel">
           <span class="prize-kicker">NAGRADA ZA POBJEDNIKA</span><h3>🎁 Jedan prvak. Jedna nagrada.</h3>
@@ -363,9 +364,9 @@
     <div style="flex:1"><strong>🍪 Kolačići i lokalna pohrana</strong><p>Kvizolov trenutačno koristi samo nužnu lokalnu pohranu za prijavu i funkcije igre. Ne koristimo analitičke ni marketinške kolačiće. <a href="kolacici.html">Saznaj više</a>.</p></div>
     <div class="cookie-notice-actions"><button type="button" class="btn btn-primary btn-small" onclick="dismissCookieNotice()">U REDU</button></div>
   </section>
-  <div id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title" style="display:none;position:fixed;inset:0;z-index:100;background:#030a12dd;backdrop-filter:blur(12px);padding:18px;align-items:center;justify-content:center;overflow:auto">
-    <div class="card" style="width:min(460px,100%);padding:26px;background:#102338;border-color:#28617a;box-shadow:0 25px 90px #000b">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">KVIZOLOV RAČUN</span><button class="btn btn-secondary btn-small" onclick="closeAuth()" aria-label="Zatvori">✕</button></div>
+  <div id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title" style="display:none;position:fixed;inset:0;z-index:100;background:#030a12dd;backdrop-filter:blur(12px);padding:12px;align-items:flex-start;justify-content:center;overflow:auto">
+    <div class="card auth-card" style="width:min(460px,100%);padding:26px;background:#102338;border-color:#28617a;box-shadow:0 25px 90px #000b">
+      <div class="auth-card-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">KVIZOLOV RAČUN</span><button class="btn btn-secondary btn-small" onclick="closeAuth()" aria-label="Zatvori">✕</button></div>
       <h2 id="auth-title" style="margin-top:14px">Prijavi se i ulovi bodove</h2>
       <p class="muted" id="auth-copy">Za službeni dnevni pokušaj i tjednu ljestvicu potreban je korisnički račun.</p>
       <form id="auth-form" onsubmit="handleAuth(event)" style="display:grid;gap:11px">
@@ -427,7 +428,7 @@
     function openPlus(){showView("plus");$("plus-play-area").style.display="none";$("plus-result").style.display="none";loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."))}
     async function returnToPlus(){ $("plus-result").style.display="none"; $("plus-play-area").style.display="none"; showView("plus"); try{await loadPlusHub();}catch(e){toast(e.message||"Ne mogu učitati PLUS.");} }
     async function loadPlusHub(){
-      if(!currentUser){$("plus-status-title").textContent="Prijava je potrebna";$("plus-status-copy").textContent="Prijavi se kako bi provjerio PLUS status i značke.";$("plus-start").disabled=true;$("plus-leaderboard").innerHTML='<p class="muted">Prijavi se za PLUS ljestvicu.</p>';$("plus-badges").innerHTML='<p class="muted">Prijavi se za pregled znački.</p>';return}
+      if(!currentUser){$("plus-status-title").textContent="Prijava je potrebna";$("plus-status-copy").textContent="Prijavi se kako bi provjerio PLUS status i značke.";$("plus-start").disabled=true;$("plus-leaderboard").innerHTML='<p class="muted">Prijavi se za PLUS ljestvicu.</p>';$("plus-badges").innerHTML='<p class="muted">Prijavi se za pregled znački.</p>';$("plus-collections").innerHTML='<p class="muted">Prijavi se za pregled kolekcija.</p>';return}
       const r=await db.rpc("get_plus_status");if(r.error)throw r.error;const st=r.data,active=!!st.is_plus;
       $("plus-status-title").textContent=active?"PLUS članstvo aktivno":"PLUS članstvo nije aktivno";
       $("plus-status-copy").textContent=active?(st.challenge_available?"Današnji PLUS izazov je spreman.":"Današnji PLUS izazov još nije objavljen."):"Ovaj dio je zaključan dok PLUS članstvo nije aktivirano.";
@@ -599,13 +600,14 @@
       $("ranking-list").innerHTML='<p class="muted">Ljestvica će se popuniti nakon prvih završenih pokušaja.</p>';
     }
     function renderLeaders(target,data){
-      if(!data?.length){$(target).innerHTML='<p class="muted">Još nema završenih rezultata ovog mjeseca. Budi prvi!</p>';return;}
+      if(!data?.length){$(target).innerHTML='<p class="muted">Još nema završenih rezultata ovog tjedna. Budi prvi!</p>';return;}
       $(target).innerHTML=data.slice(0, target==="home-leaders"?3:100).map(p=>`<div class="leader-row"><span class="rank">${String(p.player_rank).padStart(2,"0")}</span><span class="leader-name">${escapeHtml(p.username||"Igrač")}</span><span class="leader-score">${Number(p.total_score||0).toLocaleString("hr-HR")} bod.</span><span class="medal">${p.player_rank===1?"🥇":""}</span></div>`).join("");
     }
     function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     function updateResultPlayerName(){const name=currentProfile?.username||currentUser?.user_metadata?.username||currentUser?.email?.split("@")[0]||"igrač";$("result-player-name").textContent="Bravo, "+name+"!";}
     async function refreshRanking(){
-      const {data,error}=await db.rpc("get_fortnight_leaderboard");if(error)throw error;renderLeaders("home-leaders",data||[]);renderLeaders("ranking-list",data||[]);
+      if(!currentUser){const message='<p class="muted">Prijavi se za pregled tjedne ljestvice.</p>';$("home-leaders").innerHTML=message;$("ranking-list").innerHTML=message;return;}
+      const {data,error}=await db.rpc("get_fortnight_leaderboard");if(error){$("ranking-list").innerHTML='<p class="muted">Tjednu ljestvicu trenutačno nije moguće učitati. Pokušaj ponovno.</p>';throw error;}renderLeaders("home-leaders",data||[]);renderLeaders("ranking-list",data||[]);
     }
     async function refreshHome(){
       if(!currentUser)return;
