@@ -296,13 +296,6 @@
           <article class="card feature"><div class="feature-icon">⚔️</div><h3>Izazovi ekipu</h3><p>Pošalji poziv prijateljima i usporedite svoje rezultate.</p></article>
         </div>
 
-        <div class="section-head"><div><span class="eyebrow">POSEBNO ČLANSTVO</span><h2>Kvizolov PLUS</h2></div><span class="pill">1,99 € / MJESEČNO</span></div>
-        <div class="card prize-card">
-          <div class="prize-top"><div><span class="prize-kicker">VIŠE IGRE · ZASEBNO NATJECANJE</span><h3>Svaki dan novi PLUS izazov</h3><p class="muted">PLUS članovi dobivaju 10 dodatnih, zahtjevnijih pitanja svaki dan i sudjeluju u zasebnom tjednom turniru s vlastitom ljestvicom. Rezultati PLUS turnira nikada ne ulaze u glavno natjecanje.</p></div><div class="prize-art" aria-hidden="true">⭐</div></div>
-          <div class="rules-list"><div><b>01</b><span>10 novih, težih pitanja dnevno – poseban sadržaj za članove PLUS-a.</span></div><div><b>02</b><span>Tjedni PLUS turnir – zasebna ljestvica i titula tjednog PLUS prvaka.</span></div><div><b>03</b><span>Privatni izazovi – pozovi prijatelje i usporedi rezultate u vlastitom dvoboju.</span></div><div><b>04</b><span>Posebne značke, titule i kolekcije koje otključavaš svojim postignućima.</span></div></div>
-          <div class="prize-foot"><span>Glavna igra i glavne nagrade ostaju jednake za sve.</span><span class="pill">USKORO</span></div>
-        </div>
-
         <div class="section-head"><div><span class="eyebrow">TJEDNI POREDAK</span><h2>Najbolji u ovom natjecanju</h2></div><button class="btn btn-secondary btn-small" onclick="showView('ranking')">Cijela ljestvica →</button></div>
         <div class="card leader-preview" id="home-leaders"></div>
         <div class="section-head"><div><span class="eyebrow">TJEDNA NAGRADA</span><h2>Jedan tjedan. Jedan pobjednik.</h2></div><span class="pill">🎁 SPONZORSKI POKLON</span></div>
@@ -373,8 +366,13 @@
 
       </section>
       <section id="plus" class="view">
-        <span class="eyebrow">POSEBNO ČLANSTVO</span><h2>Kvizolov PLUS ⭐</h2>
-        <p class="muted">10 težih pitanja dnevno, zasebna tjedna ljestvica, privatni dvoboji i značke. PLUS rezultati ne ulaze u glavno natjecanje.</p>
+        <div class="section-head"><div><span class="eyebrow">DODATNI IZAZOV ZA KVIZAŠE</span><h2>Kvizolov PLUS ⭐</h2></div><span class="pill">1,99 € / MJESEČNO</span></div>
+        <div class="card prize-card" style="margin-bottom:18px">
+          <div class="prize-top"><div><span class="prize-kicker">VIŠE ZNANJA · VIŠE IZAZOVA</span><h3>Podigni igru na novu razinu.</h3><p class="muted">PLUS je dodatno članstvo za one koji žele još pitanja, zahtjevnije izazove i vlastito natjecanje. Osnovni Kvizolov i glavno tjedno natjecanje ostaju besplatni za sve.</p></div><div class="prize-art" aria-hidden="true">⭐</div></div>
+          <div class="rules-list"><div><b>01</b><span><strong>10 dodatnih pitanja svaki dan</strong> – zahtjevniji kviz samo za PLUS članove.</span></div><div><b>02</b><span><strong>Zasebna tjedna ljestvica</strong> – natječi se za titulu PLUS prvaka.</span></div><div><b>03</b><span><strong>Privatni dvoboji</strong> – izazovi prijatelja i usporedite znanje.</span></div><div><b>04</b><span><strong>Značke i kolekcije</strong> – skupljaj posebna postignuća.</span></div></div>
+          <div class="prize-foot"><span>Glavna igra i glavne nagrade ostaju jednake za sve.</span><span class="pill">DODATNA OPCIJA</span></div>
+          <p class="notice" style="margin-top:14px">Planirana cijena: <strong>1,99 € mjesečno</strong>. Aktivacija članstva i naplata još nisu dostupne – objavit ćemo kada PLUS bude spreman.</p>
+        </div>
         <div class="card prize-card"><div class="prize-top"><div><span class="prize-kicker">PLUS STATUS</span><h3 id="plus-status-title">Provjeravam članstvo…</h3><p class="muted" id="plus-status-copy">Učitavam tvoj PLUS profil.</p></div><div class="prize-art">⭐</div></div><div class="hero-actions"><button class="btn btn-primary" id="plus-start" onclick="startPlusQuiz()" disabled>⚡ ZAPOČNI PLUS KVIZ</button><button class="btn btn-secondary" onclick="loadPlusHub()">OSVJEŽI</button></div><p class="notice" id="plus-notice">PLUS naplata još nije uključena.</p></div>
         <div id="plus-play-area" class="quiz-wrap" style="display:none"><div class="quiz-top"><span class="pill">⭐ PLUS IZAZOV</span><span class="pill">PITANJE <b id="plus-question-number">1 / 10</b></span></div><div class="progress"><span id="plus-progress-bar"></span></div><div class="question-card"><div class="quiz-top"><span class="eyebrow">PLUS · TEŠKO</span><span class="timer">◷ <span id="plus-timer">10</span>s</span></div><h2 id="plus-question-text">Učitavanje…</h2><div class="answers" id="plus-answers"></div><div id="plus-feedback" aria-live="polite"></div><div class="quiz-footer"><span>⭐ PLUS bodovi</span><span>OSVOJENO: <b id="plus-live-score">0</b></span></div></div></div>
         <div class="card result-card" id="plus-result" style="display:none;margin-top:16px"><div class="result-icon">⭐</div><span class="eyebrow">PLUS IZAZOV ZAVRŠEN</span><div class="big-score" id="plus-final-score">0</div><div class="muted" id="plus-result-copy">Rezultat PLUS izazova</div><button class="btn btn-secondary" style="margin-top:14px" onclick="returnToPlus()">NAZAD NA PLUS</button></div>
