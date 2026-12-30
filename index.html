@@ -270,7 +270,7 @@
         <div class="card prize-card">
           <div class="prize-top"><div><span class="prize-kicker">PLAN NAGRADA · JOŠ NIJE AKTIVNO</span><h3>Samo prvo mjesto osvaja poklon</h3><p class="muted">Svaki tjedan planiramo dodijeliti jedan poklon koji osigurava partnerska tvrtka. Pobjednik se određuje prema ukupnom broju bodova u tjednu. Kod izjednačenja prednost imaju veći broj točnih odgovora, zatim kraće ukupno vrijeme odgovaranja. Nagrada će biti aktivirana tek kada sponzor i uvjeti budu potvrđeni.</p></div><div class="prize-art" aria-hidden="true">🎁</div></div>
           <div class="prize-details"><div><strong>🥇 1. mjesto</strong><span>Jedini dobitnik tjednog poklona</span></div></div>
-          <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju od ponedjeljka do nedjelje i spremaju na server.</span></div><div><b>03</b><span>Ako dva igrača imaju isti ukupan broj bodova, prednost ima igrač s više točnih odgovora; ako je i to jednako, odlučuje kraće ukupno vrijeme odgovaranja. Natjecanje završava u nedjelju u 23:59 po hrvatskom vremenu.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
+          <div class="rules-list"><div><b>01</b><span>Svi igrači dobivaju isti dnevni set od 10 pitanja. Jedan službeni pokušaj dnevno po korisničkom računu; pokušaj se računa čim započneš kviz, a ograničenje provodi server.</span></div><div><b>02</b><span>Nova runda otključava se u ponoć po hrvatskom vremenu. Bodovi se zbrajaju od ponedjeljka do nedjelje i spremaju na server.</span></div><div><b>03</b><span>Ako dva igrača imaju isti ukupan broj bodova, prednost ima igrač s više točnih odgovora; ako je i to jednako, odlučuje kraće ukupno vrijeme odgovaranja; ako je i vrijeme jednako, prednost ima korisničko ime koje je ranije abecedno. Natjecanje završava u nedjelju u 23:59 po hrvatskom vremenu.</span></div><div><b>04</b><span>Stvarne nagrade i službena pravila objavljuju se prije početka natjecanja.</span></div></div>
           <div class="prize-foot"><span>🏆 Poredak se vodi od ponedjeljka do nedjelje.</span><span class="pill">PLAN · NIJE AKTIVNO</span></div>
         </div>
       </section>
@@ -312,8 +312,8 @@
       </section>
 
       <section id="ranking" class="view">
-        <span class="eyebrow">NATJECANJE</span><h2>Tjedan je tvoj teren</h2><p class="muted">Svaki službeni dnevni rezultat zbraja se u tjedni poredak. Ljestvica prikazuje službene rezultate prijavljenih igrača.</p>
-        <div class="tabs"><button class="tab active" onclick="setRankingTab('week',this)">OVAJ TJEDAN</button></div>
+        <span class="eyebrow">NATJECANJE</span><h2>Tjedan je tvoj teren</h2><p class="muted">Svaki službeni dnevni rezultat zbraja se u tjedni poredak od ponedjeljka u 00:00 do nedjelje u 23:59 (vrijeme Europe/Zagreb). Ljestvica prikazuje službene rezultate prijavljenih igrača.</p>
+        <div class="tabs"><button class="tab active" onclick="setRankingTab('week',this)">OVAJ TJEDAN · PONEDJELJAK–NEDJELJA</button></div>
         <div class="card ranking-list" id="ranking-list"></div>
         <div class="card monthly-prize-panel">
           <span class="prize-kicker">NAGRADA ZA POBJEDNIKA</span><h3>🎁 Jedan prvak. Jedna nagrada.</h3>
@@ -727,6 +727,7 @@
     }
     window.showCookieNotice=showCookieNotice;window.dismissCookieNotice=dismissCookieNotice;window.rememberAppStateForLegalPage=rememberAppStateForLegalPage;window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
     window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.returnToPlus=returnToPlus;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.copyFriendCode=copyFriendCode;window.createFriendChallenge=createFriendChallenge;window.joinFriendChallenge=joinFriendChallenge;window.startFriendChallenge=startFriendChallenge;window.chooseFriendAnswer=chooseFriendAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
+    window.addEventListener("pageshow",event=>{if(event.persisted){const active=document.querySelector(".view.active");if(active?.id==="plus")loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."));}});
     showCookieNotice();
     init();
   </script>
