@@ -598,7 +598,7 @@
         session=newSession;currentUser=newSession?.user||null;
         if(currentUser){setTimeout(()=>afterLogin().catch(e=>console.error(e)),0)}else{currentProfile=null;updateAccountUI();}
       });
-      let lastView="home";try{const saved=sessionStorage.getItem("kvizolov_last_view");if(["home","ranking","plus","friends"].includes(saved))lastView=saved}catch(_){}showView(lastView);renderEmptyRanking();updateMidnightCountdown();setInterval(updateMidnightCountdown,1000);setInterval(()=>{if(friendChallengeId&&friendWaitingForOpponent)refreshFriendChallenge().catch(e=>console.error(e));},5000);
+      let lastView="home";try{const saved=sessionStorage.getItem("kvizolov_last_view");if(["home","ranking","plus","friends"].includes(saved))lastView=saved}catch(_){}showView(lastView);if(lastView==="plus")loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."));renderEmptyRanking();updateMidnightCountdown();setInterval(updateMidnightCountdown,1000);setInterval(()=>{if(friendChallengeId&&friendWaitingForOpponent)refreshFriendChallenge().catch(e=>console.error(e));},5000);
     }
     function renderEmptyRanking(){
       $("home-leaders").innerHTML='<p class="muted">Prijavi se i odigraj prvi službeni kviz da se pojaviš na ljestvici.</p>';
