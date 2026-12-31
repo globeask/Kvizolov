@@ -424,6 +424,8 @@
       <div class="auth-card-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">KVIZOLOV RAČUN</span><button class="btn btn-secondary btn-small" onclick="closeAuth()" aria-label="Zatvori">✕</button></div>
       <h2 id="auth-title" style="margin-top:14px">Prijavi se i ulovi bodove</h2>
       <p class="muted" id="auth-copy">Za službeni dnevni pokušaj i tjednu ljestvicu potreban je korisnički račun.</p>
+      <button class="btn" id="google-auth-button" type="button" onclick="signInWithGoogle()" style="width:100%;margin:8px 0 12px;background:#fff;color:#17212b;border:1px solid #d5dbe2">G &nbsp; NASTAVI S GOOGLEOM</button>
+      <div id="auth-divider" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#8fa8ba;font-size:.78rem"><span style="height:1px;background:#355064;flex:1"></span>ILI E-MAILOM<span style="height:1px;background:#355064;flex:1"></span></div>
       <form id="auth-form" onsubmit="handleAuth(event)" style="display:grid;gap:11px">
         <label id="username-wrap" style="display:none;color:#b9cbd9;font-size:.82rem">Korisničko ime<input id="auth-username" autocomplete="nickname" minlength="3" maxlength="20" placeholder="npr. KvizMajstor" style="display:block;width:100%;margin-top:6px"></label>
         <label id="email-wrap" style="color:#b9cbd9;font-size:.82rem">E-mail<input id="auth-email" type="email" autocomplete="email" required placeholder="ime@email.com" style="display:block;width:100%;margin-top:6px"></label>
@@ -582,7 +584,7 @@
     }
 
     function openAccount(){
-      if(currentUser){authMode="account";$('auth-title').textContent="Tvoj Kvizolov račun";$('auth-copy').textContent=`Prijavljen si kao ${currentUser.email||"igrač"}.`;$("username-wrap").style.display="block";$("email-wrap").style.display="none";$("auth-email").required=false;$("auth-username").value=currentProfile?.username||"";$("auth-password").style.display="none";$("auth-password").required=false;$("auth-submit").textContent="SPREMI KORISNIČKO IME";$("auth-switch").style.display="none";$("auth-logout").style.display="block";$("auth-message").textContent="Korisničko ime mora imati 3–20 znakova.";}
+      if(currentUser){authMode="account";$("google-auth-button").style.display="none";$("auth-divider").style.display="none";$('auth-title').textContent="Tvoj Kvizolov račun";$('auth-copy').textContent=`Prijavljen si kao ${currentUser.email||"igrač"}.`;$("username-wrap").style.display="block";$("email-wrap").style.display="none";$("auth-email").required=false;$("auth-username").value=currentProfile?.username||"";$("auth-password").style.display="none";$("auth-password").required=false;$("auth-submit").textContent="SPREMI KORISNIČKO IME";$("auth-switch").style.display="none";$("auth-logout").style.display="block";$("auth-message").textContent="Korisničko ime mora imati 3–20 znakova.";}
       else {setAuthMode("login");}
       $("auth-overlay").style.display="flex";
     }
@@ -605,7 +607,14 @@
       $("username-wrap").style.display=reg?"block":"none";$("email-wrap").style.display="block";$("auth-email").required=true;$("auth-password").style.display="block";$("auth-password").required=true;
       $("auth-submit").textContent=reg?"REGISTRIRAJ SE":"PRIJAVI SE";
       $("auth-switch").style.display="block";$("auth-switch").textContent=reg?"Već imaš račun? Prijavi se":"Nemaš račun? Registriraj se";
-      $("auth-logout").style.display="none";$("auth-message").textContent="";
+      $("auth-logout").style.display="none";$("google-auth-button").style.display="block";$("auth-divider").style.display="flex";$("auth-message").textContent="";
+    }
+    async function signInWithGoogle(){
+      const btn=$("google-auth-button");btn.disabled=true;$("auth-message").textContent="Povezujem Google račun…";
+      try{
+        const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://kvizolov.eu/"}});
+        if(error)throw error;
+      }catch(e){$("auth-message").textContent=e.message||"Google prijava trenutačno nije dostupna.";btn.disabled=false;}
     }
     function toggleAuthMode(){setAuthMode(authMode==="register"?"login":"register")}
     async function handleAuth(event){
