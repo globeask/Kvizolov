@@ -58,6 +58,12 @@
     .btn-primary{color:#04121c;background:linear-gradient(110deg,var(--cyan),#5bbdff);box-shadow:0 9px 28px #00d9e82b}
     .btn-secondary{color:var(--text);background:#172b3e;border:1px solid var(--line)}
     .btn-small{padding:9px 13px;font-size:.84rem;border-radius:10px}
+
+    /* Blagdanski detalj na gumbu prijave */
+    #account-button{position:relative;top:5px}
+    #account-button:before{content:"";position:absolute;width:22px;height:17px;right:5px;top:-14px;background:linear-gradient(135deg,#f44336,#c91524);clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(8deg);filter:drop-shadow(0 1px 1px #0005);pointer-events:none}
+    #account-button:after{content:"";position:absolute;width:25px;height:7px;right:3px;top:-1px;border-radius:8px;background:radial-gradient(circle at 90% 0,#fff 0 4px,transparent 4.5px),linear-gradient(#fff,#e8e8e8);box-shadow:0 1px 2px #0004;pointer-events:none}
+
     .hero-art{position:relative;min-height:330px;display:grid;place-items:center;overflow:hidden;border:1px solid #2b6680;border-radius:28px;background:radial-gradient(circle at 50% 48%,#15516a 0,#102d45 38%,#0d1d30 75%);box-shadow:var(--shadow)}
     .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #00d9e82b;border-radius:50%;width:270px;height:270px}
     .hero-art:after{width:340px;height:340px}
