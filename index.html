@@ -645,7 +645,7 @@
     async function loadProfile(){
       if(!currentUser)return;const {data,error}=await db.from("profiles").select("id,username,avatar_url").eq("id",currentUser.id).maybeSingle();
       if(error)throw error;currentProfile=data;
-      if(!currentProfile?.username){authMode="account";openAccount();$("auth-message").textContent="Odaberi korisničko ime kako bi se prikazivao na ljestvici.";}
+      if(!currentProfile?.username||/^igrac_[a-f0-9]{8}$/i.test(currentProfile.username)){authMode="account";openAccount();$("auth-message").textContent="Odaberi korisničko ime kako bi se prikazivao na ljestvici.";}
       updateAccountUI();
     }
     function updateAccountUI(){
