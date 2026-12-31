@@ -243,6 +243,7 @@
             <div class="hero-actions">
               <button class="btn btn-primary" onclick="startQuiz()">⚡ ZAIGRAJ BESPLATNO</button>
               <button class="btn btn-secondary" onclick="showView('ranking')">🏆 POGLEDAJ LJESTVICU</button>
+              <button class="btn btn-secondary" onclick="shareKvizolov()">📤 PODIJELI KVIZOLOV</button>
             </div>
           </div>
           <div class="hero-art" aria-label="Mozak maskota Mozgalice">
@@ -473,6 +474,11 @@
     }
     function addDaysIso(date,days){const d=new Date(date+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
     function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),3000)}
+    async function shareKvizolov(){
+      const shareData={title:"Kvizolov",text:"Misliš da si pametan? Imaš 10 sekundi za odgovor! Izazovi svoje znanje i zaigraj besplatno na Kvizolovu.",url:"https://kvizolov.eu"};
+      if(navigator.share){try{await navigator.share(shareData);return}catch(e){if(e&&e.name==="AbortError")return}}
+      try{await navigator.clipboard.writeText(shareData.url);toast("Poveznica Kvizolova je kopirana. Podijeli je s ekipom!")}catch(e){window.prompt("Kopiraj poveznicu Kvizolova:",shareData.url)}
+    }
     function rememberAppStateForLegalPage(){
       try{const active=document.querySelector(".view.active");if(active&&["home","ranking","plus","friends"].includes(active.id))sessionStorage.setItem("kvizolov_last_view",active.id);sessionStorage.setItem("kvizolov_auth_dismissed","1");}catch(_){}
     }
