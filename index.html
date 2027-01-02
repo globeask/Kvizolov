@@ -220,6 +220,20 @@
     .hero-art:before,.hero-art:after{border-color:#5ceaff30}
     .hero-art .brain{width:min(82%,330px)}
     .hero-sticker{position:absolute;z-index:4;left:calc(50% + 0.20cm - 8px);right:auto;bottom:18px;width:max-content;max-width:calc(100% - 20px);box-sizing:border-box;display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;transform:translateX(-50%);text-align:center;padding:9px 12px;border-radius:999px;background:#071725eF;border:1px solid #ffc85788;color:#ffe09a;font-size:clamp(.58rem,2.7vw,.76rem);font-weight:950;letter-spacing:.03em;box-shadow:0 8px 24px #0006}
+    .demo-card{padding:22px;margin:0 0 26px;border-color:#39758a;background:radial-gradient(circle at 100% 0,#17465a 0,transparent 46%),linear-gradient(145deg,#142b40,#0e1e2f)}
+    .demo-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .demo-card h2{font-size:clamp(1.35rem,3.5vw,1.8rem);margin:14px 0 6px}
+    .demo-card>p{margin-bottom:12px}
+    .demo-answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+    .demo-answer{min-height:50px;border:1px solid #31516a;border-radius:12px;background:#1b344a;color:var(--text);font-weight:900;font-size:1.05rem}
+    .demo-answer:hover:not(:disabled){border-color:var(--cyan);background:#1c4054}
+    .demo-answer:disabled{opacity:1;cursor:default}
+    .demo-answer.correct{border-color:var(--green);background:#123d38;color:#70f0c0}
+    .demo-answer.wrong{border-color:var(--red);background:#452631;color:#ff9baa}
+    .demo-feedback{min-height:24px;color:#c5d6e5;font-size:.9rem;font-weight:800}
+    .demo-cta{margin-top:8px;max-width:440px}
+    .demo-note{font-size:.76rem;color:var(--muted);margin:12px 0 0!important}
+    @media(max-width:520px){.demo-card{padding:17px}.demo-answers{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-heading{align-items:flex-start}}
     .stats{margin:18px 0 28px}
     .stats .stat{background:linear-gradient(145deg,#17344a,#102337);border-color:#31536a}
     .stats .stat strong{color:#ffd16b}
@@ -295,6 +309,21 @@
             <div class="hero-sticker">🎯 10 PITANJA · 10 SEKUNDI · 1 POBJEDNIK</div>
           </div>
         </div>
+
+        <section class="card demo-card" aria-labelledby="demo-title">
+          <div class="demo-heading"><span class="eyebrow">ISPROBAJ PRIJE PRIJAVE</span><span class="pill">⚡ 10 sekundi u pravoj igri</span></div>
+          <h2 id="demo-title">Jedno pitanje za zagrijavanje</h2>
+          <p class="muted">Koliko je 7 + 3 × 2?</p>
+          <div class="demo-answers" id="demo-answers">
+            <button type="button" class="demo-answer" onclick="answerDemo(20)">20</button>
+            <button type="button" class="demo-answer" onclick="answerDemo(13)">13</button>
+            <button type="button" class="demo-answer" onclick="answerDemo(17)">17</button>
+            <button type="button" class="demo-answer" onclick="answerDemo(10)">10</button>
+          </div>
+          <p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite">Odaberi odgovor i provjeri kako radi Kvizolov.</p>
+          <button type="button" class="btn btn-primary demo-cta" id="demo-cta" style="display:none" onclick="openRegistration()">⚡ REGISTRIRAJ SE I ZAIGRAJ BESPLATNO</button>
+          <p class="demo-note">Ovo je samo probno pitanje – ne ulazi u službene bodove ni tjedni poredak.</p>
+        </section>
 
         <div class="stats">
           <div class="stat"><strong>10</strong><span>PITANJA DNEVNO</span></div>
@@ -516,6 +545,20 @@
     }
     function addDaysIso(date,days){const d=new Date(date+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
     function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),3000)}
+    function answerDemo(value){
+      const buttons=[...document.querySelectorAll("#demo-answers .demo-answer")];
+      if(buttons.some(b=>b.disabled))return;
+      buttons.forEach(b=>{b.disabled=true;const n=Number(b.textContent);if(n===13)b.classList.add("correct");else if(n===value)b.classList.add("wrong");});
+      const feedback=$("demo-feedback");
+      if(value===13){feedback.textContent="TOČNO! 🎯 Množenje ide prije zbrajanja: 7 + 6 = 13.";}
+      else{feedback.textContent="Dobar pokušaj! Točan odgovor je 13 jer se prvo računa 3 × 2.";}
+      $("demo-cta").style.display="inline-flex";
+    }
+    function openRegistration(){
+      if(currentUser){openAccount();return;}
+      setAuthMode("register");
+      $("auth-overlay").style.display="flex";
+    }
     async function shareKvizolov(){
       const shareData={title:"Kvizolov",text:"Misliš da si pametan? Imaš 10 sekundi za odgovor! Izazovi svoje znanje i zaigraj besplatno na Kvizolovu.",url:"https://kvizolov.eu"};
       if(navigator.share){try{await navigator.share(shareData);return}catch(e){if(e&&e.name==="AbortError")return}}
@@ -701,7 +744,7 @@
     async function init(){
       const {data:{session:existing}}=await db.auth.getSession();session=existing;currentUser=existing?.user||null;
       if(currentUser){try{await afterLogin();}catch(e){toast(e.message||"Greška pri učitavanju računa.")}}
-      else{setAuthMode("login");let dismissed=false;try{dismissed=sessionStorage.getItem("kvizolov_auth_dismissed")==="1"}catch(_){}if(!dismissed)$("auth-overlay").style.display="flex";updateAccountUI();}
+      else{setAuthMode("login");updateAccountUI();}
       db.auth.onAuthStateChange((_event,newSession)=>{
         session=newSession;currentUser=newSession?.user||null;
         if(currentUser){setTimeout(()=>afterLogin().catch(e=>console.error(e)),0)}else{currentProfile=null;updateAccountUI();}
@@ -738,7 +781,7 @@
       }catch(e){console.error(e);toast("Nije moguće učitati ljestvicu ili profil.");}
     }
     async function startQuiz(){
-      if(!currentUser){openAccount();toast("Prijavi se za službeni dnevni pokušaj.");return;}
+      if(!currentUser){openRegistration();return;}
       showView("quiz");$("quiz-ready").style.display="none";$("quiz-play-area").style.display="none";
       try{
         const {data:dailyStatus,error:statusError}=await db.rpc("get_daily_game_status");if(statusError)throw statusError;
@@ -833,7 +876,7 @@
       for(let i=0;i<42;i++){const mid=Math.floor((lo+hi)/2);if(keyAt(mid)===key)lo=mid+1;else hi=mid;}
       const ms=Math.max(0,hi-now.getTime()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);$("midnight-countdown").textContent=[h,m,sec].map(v=>String(v).padStart(2,"0")).join(":");
     }
-    window.showCookieNotice=showCookieNotice;window.dismissCookieNotice=dismissCookieNotice;window.rememberAppStateForLegalPage=rememberAppStateForLegalPage;window.openAccount=openAccount;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
+    window.showCookieNotice=showCookieNotice;window.dismissCookieNotice=dismissCookieNotice;window.rememberAppStateForLegalPage=rememberAppStateForLegalPage;window.openAccount=openAccount;window.openRegistration=openRegistration;window.answerDemo=answerDemo;window.closeAuth=closeAuth;window.toggleAuthMode=toggleAuthMode;window.handleAuth=handleAuth;window.signOut=signOut;
     window.showView=showView;window.openPlus=openPlus;window.loadPlusHub=loadPlusHub;window.returnToPlus=returnToPlus;window.startPlusQuiz=startPlusQuiz;window.choosePlusAnswer=choosePlusAnswer;window.copyFriendCode=copyFriendCode;window.createFriendChallenge=createFriendChallenge;window.joinFriendChallenge=joinFriendChallenge;window.startFriendChallenge=startFriendChallenge;window.chooseFriendAnswer=chooseFriendAnswer;window.startQuiz=startQuiz;window.beginQuiz=beginQuiz;window.chooseAnswer=chooseAnswer;window.setRankingTab=setRankingTab;window.copyInvite=copyInvite;
     window.addEventListener("pageshow",event=>{if(event.persisted){const active=document.querySelector(".view.active");if(active?.id==="plus")loadPlusHub().catch(e=>toast(e.message||"Ne mogu učitati PLUS."));}});
     showCookieNotice();
